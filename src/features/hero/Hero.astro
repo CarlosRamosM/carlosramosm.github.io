@@ -1,119 +1,312 @@
 ---
 const years = new Date().getFullYear() - 2006; // inicio de carrera: enero 2006
-const stats = [
-  { value: `${years}+`, label: "años en la industria IT" },
-  { value: "Java 5 → 21", label: "de Struts y EJB a Spring Boot 4" },
-  { value: "6–10", label: "desarrolladores en code review" },
+
+const callouts = [
+  { n: "1", text: `${years} años en la industria` },
+  { n: "2", text: "Banca, pagos, e-commerce y aerolíneas" },
+  { n: "3", text: "Contract-first, ADR y code review" },
 ];
-const stack = ["Java", "Spring Boot", "REST / GraphQL", "OpenAPI", "Microservicios", "PostgreSQL", "Redis", "Kafka", "AWS", "GCP", "Docker"];
+
+const specs = [
+  { k: "Años en la industria", v: `${years}` },
+  { k: "Java", v: "5 → 21" },
+  { k: "Dev. en code review", v: "6–10" },
+];
+
+interface Props {
+  note?: { title: string; lede: string; date: string; topic: string; rev: string; href: string } | null;
+}
+const { note = null } = Astro.props;
 ---
 
-<section class="wrap hero">
-  <img
-    src="/foto.jpg"
-    alt="Carlos Ramos Montoya"
-    class="photo"
-    onerror="this.style.display='none'"
-  />
-  <div>
-    <h1>Carlos Ramos Montoya</h1>
-    <p class="role">Senior Backend Engineer</p>
-    <p class="subtitle">
-      Especializado en Java, Spring Boot y Arquitectura de Software Escalable.
-    </p>
-    <h2>Sobre mí</h2>
-    <p>
-      Llevo {years} años construyendo software: empecé con aplicaciones de escritorio en Java
-      y pasé por SOA, Struts y EJB hasta llegar a microservicios con Spring Boot en AWS y
-      Google Cloud. He trabajado en banca, pagos, e-commerce (Mercado Libre) y aerolíneas, casi
-      siempre como referencia técnica del equipo: diseñando APIs <em>contract-first</em>,
-      documentando decisiones con ADRs, modernizando sistemas legacy y haciendo code review.
-    </p>
-    <p>
-      Me enfoco en código limpio, pruebas y resiliencia: creo en construir
-      sistemas robustos desde los cimientos, con la misma dedicación y espíritu
-      de equipo que caracteriza a los grandes fundadores tecnológicos (sí, tomo
-      inspiración de la ética de trabajo de Samsan Tech).
-    </p>
-    <ul class="stats">
-      {stats.map((x) => <li><strong>{x.value}</strong><span>{x.label}</span></li>)}
-    </ul>
-    <ul class="stack">
-      {stack.map((t) => <li class="badge">{t}</li>)}
-    </ul>
-    <p>
-      <a class="btn" href="/proyectos/">Ver proyectos</a>
-      <a class="btn" href="/blog/">Leer el blog</a>
-    </p>
+<section class="hero" data-zone="Zona A &middot; Portada">
+  <div class="sheet hero__grid">
+    <!-- A1: la pieza dibujada -->
+    <div class="part">
+      <figure class="part__fig">
+        <img
+          src="/foto.jpg"
+          alt="Carlos Ramos Montoya"
+          width="520"
+          height="640"
+          onerror="this.closest('.part__fig').dataset.missing='1'"
+        />
+        <figcaption class="label">Fig. 1 &middot; Vista frontal</figcaption>
+      </figure>
+
+      <ul class="calls">
+        {callouts.map((c) => (
+          <li class="call">
+            <span class="call__lead" aria-hidden="true"></span>
+            <span class="balloon" aria-hidden="true">{c.n}</span>
+            <span class="call__txt">{c.text}</span>
+          </li>
+        ))}
+      </ul>
+
+      <table class="ruled specs" data-draw>
+        <caption class="label">Especificaciones</caption>
+        <tbody>
+          {specs.map((sp) => (
+            <tr>
+              <td>{sp.k}</td>
+              <td class="num fig" data-count={/^\d+$/.test(sp.v) ? sp.v : undefined}>{sp.v}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="part__dim" data-draw>
+        <div class="dim">
+          <span class="dim__end">2006</span>
+          <span class="dim__tick" aria-hidden="true"></span>
+          <span class="dim__arm dim__arm--l" aria-hidden="true"></span>
+          <span class="dim__val">{years} años</span>
+          <span class="dim__arm dim__arm--r" aria-hidden="true"></span>
+          <span class="dim__tick" aria-hidden="true"></span>
+          <span class="dim__end">{new Date().getFullYear()}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- C1: rotulacion -->
+    <div class="ident">
+      <h1 class="name display">
+        <span>Carlos</span> <span>Ramos</span> <span>Montoya</span>
+      </h1>
+      <p class="role label">Senior Backend Engineer</p>
+      <p class="hook">
+        Veinte años dejando por escrito las decisiones que sostienen un sistema:
+        contratos antes que código, ADRs antes que discusiones, revisión antes que
+        despliegue.
+      </p>
+
+      {note && (
+        <section class="note">
+          <h2 class="label">Notas</h2>
+          <div class="rule rule--ink" data-draw></div>
+          <h3 class="note__title">{note.title}</h3>
+          <p class="note__meta label">
+            <span class="rev-mark">
+              <svg width="15" height="13" viewBox="0 0 15 13" fill="none" stroke="currentColor"
+                stroke-width="1.2" aria-hidden="true">
+                <path d="M7.5 1.2 14 11.8H1Z" />
+              </svg>
+              <span class="rev-mark__n">Rev {note.rev}</span>
+            </span>
+            <span class="note__sep">&middot;</span><span class="fig">{note.date}</span>
+            <span class="note__sep">&middot;</span>{note.topic}
+          </p>
+          <p class="note__lede">{note.lede}</p>
+          <a class="action" href={note.href}>
+            Leer la nota
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor"
+              stroke-width="1.4" stroke-linecap="square" aria-hidden="true">
+              <path d="M1.5 7.5h11M9 4l3.5 3.5L9 11" />
+            </svg>
+          </a>
+        </section>
+      )}
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-    padding-block: 4rem;
+    padding-block: var(--s5) var(--s6);
   }
-  .photo {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--accent-color);
-    background: var(--surface-color);
-    flex-shrink: 0;
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
   }
-  h1 {
-    font-size: 2.25rem;
+
+  /* --- La pieza --- */
+  .part {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: var(--s3);
+    align-items: start;
+  }
+  .part__fig {
     margin: 0;
+    position: relative;
+    width: clamp(10rem, 21vw, 19.5rem);
   }
-  .role {
-    color: var(--accent-color);
-    font-weight: 600;
-    margin: 0.25rem 0;
+  .part__fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 13 / 16;
+    object-fit: cover;
+    border: var(--hair) solid var(--ink);
   }
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 1.1rem;
+  .part__fig[data-missing] img {
+    display: none;
   }
-  h2 {
-    font-size: 1.1rem;
-    margin-bottom: 0.25rem;
+  .part__fig[data-missing]::before {
+    content: "";
+    display: block;
+    aspect-ratio: 13 / 16;
+    border: var(--hair) dashed var(--line);
   }
-  ul {
+  .part__fig figcaption {
+    margin-top: 0.45rem;
+  }
+  .calls {
     list-style: none;
+    margin: 0.4rem 0 0;
     padding: 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: var(--s4);
+  }
+  .call {
+    display: flex;
+    align-items: center;
     gap: 0.5rem;
   }
-  .stats {
-    gap: 1.5rem;
-    margin-block: 1.5rem;
+  .call__lead {
+    width: clamp(0.75rem, 2.4vw, 2.25rem);
+    height: var(--hair);
+    background: var(--ink);
+    flex: none;
+    position: relative;
   }
-  .stats li {
+  .call__lead::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .call__txt {
+    font-size: var(--t-small);
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  .specs {
+    grid-column: 1 / -1;
+    margin-top: var(--s5);
+    width: 100%;
+  }
+  .part__dim {
+    grid-column: 1 / -1;
+    margin-top: var(--s4);
+    padding-top: var(--s3);
+    border-top: var(--hair) solid var(--line-soft);
+  }
+
+  /* --- Rotulacion --- */
+  .name {
+    font-size: var(--t-name);
+    line-height: 0.92;
+  }
+  .name span {
+    display: block;
+    /* Guias de rotulacion: altura de mayuscula y linea de base. */
+    background-image:
+      linear-gradient(var(--cyan-soft), var(--cyan-soft)),
+      linear-gradient(var(--cyan-soft), var(--cyan-soft));
+    background-size: 100% 1px, 100% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 0.755em, 0 0.045em;
+  }
+  .role {
+    margin-top: var(--s3);
+    color: var(--ink);
+    font-size: var(--t-small);
+    letter-spacing: 0.26em;
+  }
+  .hook {
+    margin-top: var(--s3);
+    font-size: var(--t-read);
+    line-height: 1.55;
+    max-width: 38ch;
+    color: var(--ink-2);
+  }
+  .specs caption {
+    text-align: left;
+    padding-bottom: 0.45rem;
+    border-bottom: var(--hair) solid var(--line);
+  }
+  .specs td {
+    font-size: var(--t-base);
+  }
+  .specs .num {
+    font-size: var(--t-lead);
+  }
+
+  /* --- Nota de revision: la accion principal, en su forma de trabajo --- */
+  .note {
+    position: relative;
+    margin-top: var(--s4);
+    max-width: 34rem;
+  }
+  .note__meta {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
   }
-  .stats strong {
-    font-size: 1.4rem;
-    color: var(--accent-color);
+  .note__sep {
+    color: var(--ink-2);
   }
-  .stats span {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+  .note h2 {
+    margin-bottom: 0.4rem;
   }
-  .btn {
-    margin-right: 0.5rem;
+  .note__title {
+    font-family: var(--font-display);
+    font-size: var(--t-title);
+    font-weight: 700;
+    font-stretch: 88%;
+    font-variation-settings: "wdth" 88;
+    line-height: 1.14;
+    margin-top: var(--s4);
   }
-  @media (max-width: 40rem) {
-    .hero {
-      flex-direction: column;
-      text-align: center;
+  .note__meta {
+    margin-top: 0.5rem;
+  }
+  .note__lede {
+    margin-top: 0.6rem;
+    font-size: var(--t-base);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .note .action {
+    margin-top: var(--s3);
+  }
+
+  @media (max-width: 62rem) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
     }
-    ul {
-      justify-content: center;
+    /* Quien es va primero; la pieza y sus cotas van despues. */
+    .ident {
+      order: 1;
+    }
+    .part {
+      order: 2;
+    }
+    .hook,
+    .note {
+      max-width: 60ch;
+    }
+  }
+  @media (max-width: 34rem) {
+    .part {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .calls {
+      margin-top: var(--s3);
+    }
+    .call__lead {
+      width: 1.25rem;
     }
   }
 </style>

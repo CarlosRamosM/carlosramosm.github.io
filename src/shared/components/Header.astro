@@ -6,50 +6,132 @@ const links = [
   { href: "/blog/", label: "Blog" },
   { href: "/#contacto", label: "Contacto" },
 ];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => href !== "/#contacto" && path.startsWith(href);
 ---
 
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <header>
-  <div class="wrap bar">
-    <a href="/" class="brand">carlosramosm<span>.dev</span></a>
-    <nav>
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  <div class="sheet bar">
+    <a href="/" class="brand" aria-label="Inicio">
+      <span class="brand__name">carlosramosm</span><span class="brand__tld">.dev</span>
+    </a>
+    <div class="tools">
+      <nav aria-label="Principal">
+        {links.map((l) => (
+          <a
+            href={l.href}
+            class="navlink label"
+            aria-current={isCurrent(l.href) ? "page" : undefined}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+      <span class="tools__sep" aria-hidden="true"></span>
       <ThemeToggle />
-    </nav>
+    </div>
   </div>
+  <div class="rule"></div>
 </header>
 
 <style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.6rem 1rem;
+    z-index: 60;
+    font-size: var(--t-small);
+  }
+  .skip:focus {
+    left: var(--frame-inset);
+    top: var(--frame-inset);
+  }
   header {
-    border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
-    background: var(--bg-color);
-    z-index: 10;
+    z-index: 30;
+    background: var(--paper);
+    padding-top: calc(var(--frame-inset) + var(--zone-band));
   }
   .bar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding-block: 0.75rem;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding-block: 0.7rem;
   }
   .brand {
-    font-weight: 700;
-    color: var(--text-color);
     text-decoration: none;
+    font-family: var(--font-display);
+    font-size: var(--t-read);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-stretch: 82%;
+    font-variation-settings: "wdth" 82;
+    color: var(--ink);
   }
-  .brand span {
-    color: var(--accent-color);
+  .brand__tld {
+    color: var(--rev-ink);
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
   }
   nav {
     display: flex;
-    gap: 1.25rem;
     align-items: center;
+    gap: var(--s3);
   }
-  nav a {
-    color: var(--text-body);
+  /* Raya que separa la navegación de los controles de la hoja. */
+  .tools__sep {
+    width: var(--hair);
+    height: 1.4rem;
+    background: var(--line);
+  }
+  .navlink {
     text-decoration: none;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px solid transparent;
+    color: var(--ink-2);
   }
-  nav a:hover {
-    color: var(--accent-color);
+  .navlink:hover {
+    color: var(--ink);
+    border-bottom-color: var(--rev);
+  }
+  .navlink[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+  @media (max-width: 40rem) {
+    /* Dos renglones: nada se sale del margen de la hoja. */
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 0.5rem;
+      padding-block: 0.6rem;
+    }
+    .brand {
+      font-size: var(--t-base);
+    }
+    .tools {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-top: var(--hair) solid var(--line-soft);
+      padding-top: 0.5rem;
+    }
+    nav {
+      gap: 0.75rem;
+    }
+    .navlink {
+      font-size: var(--t-micro);
+      letter-spacing: 0.14em;
+    }
   }
 </style>

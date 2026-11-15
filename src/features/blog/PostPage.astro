@@ -1,27 +1,104 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import SectionLayout from "../../shared/layouts/SectionLayout.astro";
+import Tree from "../../shared/components/Tree.astro";
+import { dimDate } from "../../shared/sheet-meta";
 
 interface Props {
   post: CollectionEntry<"blog">;
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const items = (await getCollection("blog")).map((p) => ({
-  title: p.data.title,
-  href: `/blog/${p.id}/`,
-  topic: p.data.topic,
-}));
+
+const all = (await getCollection("blog")).sort((a, b) => +b.data.date - +a.data.date);
+const others = all.filter((p) => p.id !== post.id);
+const items = others.map((p) => ({ title: p.data.title, href: `/blog/${p.id}/`, topic: p.data.topic }));
+
+const words = post.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const minutes = Math.max(1, Math.round(words / 220));
+const fecha = dimDate(post.data.date);
 ---
 
-<SectionLayout title={post.data.title} description={post.data.description} items={items} current={`/blog/${post.id}/`}>
-  <article class="prose reading">
-    <span class="badge">{post.data.topic}</span>
-    <h1>{post.data.title}</h1>
-    <small>{post.data.date.toLocaleDateString("es-MX", { dateStyle: "long", timeZone: "UTC" })}</small>
-    <Content />
+<SectionLayout
+  title={post.data.title}
+  description={post.data.description}
+  sheet="04/04"
+  zone={`Nota · ${post.data.topic}`}
+>
+  <div slot="margin" class="meta">
+    <dl class="meta__dl">
+      <div><dt class="label">Fecha</dt><dd class="fig">{fecha}</dd></div>
+      <div><dt class="label">Tema</dt><dd>{post.data.topic}</dd></div>
+      <div><dt class="label">Lectura</dt><dd><span class="fig">{minutes}</span> min</dd></div>
+    </dl>
+    <a class="meta__back" href="/blog/">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor"
+        stroke-width="1.4" stroke-linecap="square" aria-hidden="true">
+        <path d="M11.5 6.5h-10M4 3L1 6.5 4 10" />
+      </svg>
+      <span class="label">Todas las notas</span>
+    </a>
+    {items.length > 0 && <Tree items={items} current={`/blog/${post.id}/`} />}
+  </div>
+
+  <article>
+    <header class="post__head">
+      <h1 class="display post__h">{post.data.title}</h1>
+      <p class="post__sub">{post.data.description}</p>
+      <div class="rule rule--ink post__rule"></div>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
   </article>
+
   <script>
+    import "../../shared/scripts/figures";
     import "../../shared/scripts/mermaid";
   </script>
 </SectionLayout>
+
+<style>
+  .meta__dl {
+    margin: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .meta__dl dd {
+    margin: 0;
+    font-size: var(--t-base);
+    line-height: 1.35;
+  }
+  .meta__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: var(--s4);
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .meta__back:hover {
+    color: var(--rev-ink);
+  }
+  .meta :global(.idx) {
+    margin-top: var(--s5);
+  }
+  .post__h {
+    font-size: var(--t-head);
+    max-width: 20ch;
+  }
+  .post__sub {
+    margin-top: var(--s3);
+    font-family: var(--font-prose);
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+  .post__rule {
+    margin-top: var(--s4);
+  }
+  article :global(.prose) {
+    margin-top: var(--s4);
+  }
+</style>

@@ -46,25 +46,7 @@ Si alguien trabajó en un proyecto con RUP, CMMI o un equipo ágil medianamente 
 
 Las prácticas que sostienen a SDD tienen fecha de nacimiento, y ninguna es reciente:
 
-```mermaid
-timeline
-    title Las ideas detrás de SDD ya tenían nombre
-    1986-1992 : Design by Contract (Meyer)
-              : Casos de uso (Jacobson)
-              : Deuda técnica (Cunningham)
-    1997-1998 : UML estandarizado por OMG
-              : RUP y su disciplina de requerimientos
-              : IEEE 830 (especificación de requerimientos)
-    1999-2003 : Historias de usuario (XP)
-              : Manifiesto Ágil
-              : TDD
-              : WSDL y contract-first en servicios SOAP
-    2006-2011 : BDD y Gherkin (Given / When / Then)
-              : Architecture Decision Records
-              : Swagger
-    2016-2017 : OpenAPI 3.0 como estándar de contratos REST
-    2024-2026 : Spec-Driven Development con agentes de IA
-```
+![Línea de tiempo de 1986 a 2026: Design by Contract, casos de uso y deuda técnica; UML, RUP e IEEE 830; historias de usuario, Manifiesto Ágil, TDD y contract-first en SOAP; BDD, ADRs y Swagger; OpenAPI 3.0; y por último Spec-Driven Development con agentes de IA.](../../assets/blog/sdd/02-linea-de-tiempo.webp)
 
 Los **escenarios** de una spec de OpenSpec son, en la práctica, Gherkin con otro nombre. Las **decisiones de diseño con sus trade-offs** son ADRs. La **matriz escenario → prueba** es la matriz de trazabilidad que cualquier auditoría de calidad nos pedía. El **análisis del sistema antes de tocarlo** es literalmente el trabajo que hacía un analista de sistemas.
 
@@ -81,28 +63,7 @@ Es cierto. Pero ese problema no lo inventó la IA. Los desarrolladores humanos t
 - **PQA** (en CMMI, *Process and Product Quality Assurance*), que vigilaba que el código y el proceso respetaran los lineamientos: estándares de codificación, estructura, reutilización de componentes.
 - **El líder técnico y el arquitecto**, que definían los límites dentro de los cuales se podía implementar.
 
-```mermaid
-flowchart TB
-    subgraph ANTES["Antes: límites puestos por personas y procesos"]
-        direction TB
-        N1["Negocio"] --> AN["Analista de sistemas"]
-        AN --> REQ["Casos de uso /<br/>historias de usuario"]
-        ARQ["Arquitecto /<br/>Líder técnico"] --> LIN["Lineamientos y<br/>estándares"]
-        REQ --> DEV["Desarrollador"]
-        LIN --> DEV
-        DEV --> PQA["PQA: ¿respeta<br/>los lineamientos?"]
-        DEV --> QA["QA: ¿cumple los<br/>criterios de aceptación?"]
-    end
-
-    subgraph HOY["Hoy: los mismos límites, escritos para un agente"]
-        direction TB
-        N2["Negocio"] --> ING["Ingeniero de software"]
-        ING --> SPEC["proposal + specs<br/>+ design + tasks"]
-        SPEC --> IA["Agente de IA"]
-        IA --> VAL["validate --strict,<br/>build, cobertura"]
-        VAL --> ING
-    end
-```
+![Dos columnas comparadas. Antes: negocio, analista de sistemas y arquitecto producen casos de uso y lineamientos que llegan al desarrollador, y PQA y QA verifican al final. Hoy: el ingeniero de software escribe proposal, specs, design y tasks, el agente de IA implementa, y validate --strict, build y cobertura devuelven el resultado al ingeniero.](../../assets/blog/sdd/03-roles-antes-y-hoy.webp)
 
 SDD no agrega un límite nuevo. Toma los límites que antes vivían en la cabeza del arquitecto, en el checklist de PQA y en el plan de pruebas de QA, y los escribe en un formato que un agente puede leer.
 
@@ -121,18 +82,7 @@ En ese contrato se definía todo lo que importa de la interfaz:
 
 Y lo más valioso: ese contrato **se compartía con los equipos consumidores** (frontends, apps móviles u otras APIs) para que pudieran avanzar en paralelo con mocks generados a partir de él, sin quedarse detenidos esperando a que el backend terminara.
 
-```mermaid
-flowchart TB
-    C["Contrato OpenAPI<br/>(fuente de verdad)"]
-    C --> BE["Backend:<br/>interfaces y DTOs generados"]
-    C --> FE["Frontend:<br/>cliente y mocks generados"]
-    C --> API["Otras APIs:<br/>clientes generados"]
-    C --> T["Pruebas de contrato"]
-    BE --> INT["Integración sin sorpresas"]
-    FE --> INT
-    API --> INT
-    T --> INT
-```
+![El contrato OpenAPI como fuente de verdad del que se generan, en paralelo, las interfaces y DTOs del backend, el cliente y los mocks del frontend, los clientes de otras APIs y las pruebas de contrato; las cuatro ramas convergen en una integración sin sorpresas.](../../assets/blog/sdd/04-contract-first.webp)
 
 Compáralo con SDD: una especificación legible por máquina, escrita antes que el código, que sirve como fuente de verdad para generar la implementación y verificarla. Es la misma idea; SDD la extiende de la *interfaz* al *comportamiento*.
 
@@ -148,15 +98,7 @@ Porque durante años **no lo hicimos**, o lo hicimos a medias.
 
 Seamos honestos: no todos los equipos seguían estas prácticas. Y los que sí, muchas veces las abandonaban bajo presión. El ciclo era conocido:
 
-```mermaid
-flowchart LR
-    P["Cliente con fecha<br/>imposible"] --> S["Se recorta el análisis,<br/>el diseño y las pruebas"]
-    S --> E["Se entrega<br/>'funcionando'"]
-    E --> D["'Luego regresamos<br/>a corregirlo'"]
-    D --> DT["Deuda técnica"]
-    DT --> L["Cada cambio<br/>es más lento"]
-    L --> P
-```
+![Ciclo cerrado: un cliente con fecha imposible lleva a recortar análisis, diseño y pruebas; se entrega algo «funcionando»; se pospone la corrección; se acumula deuda técnica; cada cambio es más lento, y eso realimenta la fecha imposible.](../../assets/blog/sdd/05-ciclo-deuda-tecnica.webp)
 
 La especificación, el diseño explícito y las pruebas de aceptación se percibían como "documentación" y, por lo tanto, como lo primero que se podía sacrificar. El conocimiento que faltaba en el papel lo compensaba el equipo con su experiencia tácita: "ya sabemos cómo funciona esto".
 

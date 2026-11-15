@@ -1,0 +1,107 @@
+---
+const partes = [
+  { c: "Java", f: "Lenguaje base, de la versión 5 a la 21" },
+  { c: "Spring Boot", f: "Framework de servicio sobre el que corren los microservicios" },
+  { c: "REST / GraphQL", f: "Estilos de API expuestos a los consumidores" },
+  { c: "OpenAPI", f: "Especificación del contrato, escrita antes que el código" },
+  { c: "Microservicios", f: "Arquitectura de despliegue y límites de dominio" },
+  { c: "PostgreSQL", f: "Persistencia relacional" },
+  { c: "Redis", f: "Caché y estado efímero compartido" },
+  { c: "Kafka", f: "Mensajería y comunicación por eventos" },
+  { c: "AWS", f: "Infraestructura en nube" },
+  { c: "GCP", f: "Infraestructura en nube" },
+  { c: "Docker", f: "Empaquetado y ejecución reproducible" },
+];
+---
+
+<section class="desp" data-zone="Zona C &middot; Despiece">
+  <div class="sheet">
+    <div class="desp__head">
+      <h2 class="display desp__h">Despiece</h2>
+      <p class="label desp__n"><span class="fig">{partes.length}</span> componentes</p>
+    </div>
+    <table class="ruled desp__t" data-draw>
+      <thead>
+        <tr>
+          <th scope="col" class="desp__num">N.&deg;</th>
+          <th scope="col">Componente</th>
+          <th scope="col">Función</th>
+        </tr>
+      </thead>
+      <tbody>
+        {partes.map((p, i) => (
+          <tr>
+            <td class="fig desp__num">{String(i + 1).padStart(2, "0")}</td>
+            <td class="desp__c">{p.c}</td>
+            <td class="desp__f">{p.f}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .desp {
+    padding-block: var(--s6);
+  }
+  .desp__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-bottom: var(--s4);
+  }
+  .desp__h {
+    font-size: var(--t-head);
+  }
+  .desp__t {
+    table-layout: fixed;
+  }
+  .desp__num {
+    width: 3.5rem;
+    color: var(--ink-2);
+  }
+  .desp__c {
+    width: 32%;
+    font-weight: 600;
+    font-size: var(--t-base);
+  }
+  .desp__f {
+    color: var(--ink-2);
+  }
+  @media (max-width: 44rem) {
+    /* La tabla se vuelve una lista: el numero manda, el resto se apila. */
+    .desp__t,
+    .desp__t tbody,
+    .desp__t tr {
+      display: block;
+    }
+    .desp__t thead {
+      display: none;
+    }
+    .desp__t tr {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0 var(--s2);
+      padding: var(--s2) 0;
+      border-bottom: var(--hair) solid var(--line-soft);
+    }
+    .desp__t td {
+      border: 0;
+      padding: 0;
+    }
+    .desp__num {
+      grid-row: span 2;
+      width: auto;
+    }
+    .desp__c,
+    .desp__f {
+      width: auto;
+    }
+    .desp__f {
+      font-size: var(--t-base);
+      margin-top: 0.15rem;
+    }
+  }
+</style>

@@ -12,47 +12,56 @@ const { items, current } = Astro.props;
 const topics = Map.groupBy(items, (i) => i.topic);
 ---
 
-<nav class="tree" aria-label="Temas">
-  {
-    [...topics].sort(([a], [b]) => a.localeCompare(b)).map(([topic, entries]) => (
-      <details open={entries.some((e) => e.href === current) || !current}>
-        <summary>{topic}</summary>
-        <ul>
-          {entries.map((e) => (
-            <li>
-              <a href={e.href} aria-current={e.href === current ? "page" : undefined}>
-                {e.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-    ))
-  }
+<nav class="idx" aria-label="Índice de notas">
+  <h2 class="label idx__h">Otras notas en la hoja</h2>
+  {[...topics].sort(([a], [b]) => a.localeCompare(b)).map(([topic, entries]) => (
+    <section class="idx__grp">
+      <h3 class="label idx__topic">{topic}</h3>
+      <ul>
+        {entries.map((e) => (
+          <li>
+            <a href={e.href} aria-current={e.href === current ? "page" : undefined}>{e.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </nav>
 
 <style>
-  summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--text-color);
-    padding-block: 0.25rem;
+  .idx__h {
+    padding-bottom: 0.4rem;
+    border-bottom: var(--hair) solid var(--line);
+  }
+  .idx__grp {
+    margin-top: var(--s3);
+  }
+  .idx__topic {
+    color: var(--rev-ink);
   }
   ul {
     list-style: none;
-    margin: 0 0 0.5rem 0.4rem;
-    padding-left: 0.75rem;
-    border-left: 1px solid var(--border-color);
+    margin: 0.35rem 0 0;
+    padding: 0;
+  }
+  li + li {
+    margin-top: 0.3rem;
   }
   a {
     display: block;
-    padding-block: 0.15rem;
-    color: var(--text-body);
+    font-size: var(--t-base);
+    line-height: 1.35;
+    color: var(--ink-2);
     text-decoration: none;
-    font-size: 0.95rem;
+    padding-left: 0.6rem;
+    border-left: 1px solid var(--line-soft);
   }
-  a:hover,
+  a:hover {
+    color: var(--ink);
+    border-left-color: var(--rev);
+  }
   a[aria-current="page"] {
-    color: var(--accent-color);
+    color: var(--ink);
+    border-left-color: var(--ink);
   }
 </style>

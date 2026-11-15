@@ -1,0 +1,165 @@
+---
+const eras = [
+  { k: "Java 5", t: "Escritorio y SOA", d: "Aplicaciones de escritorio en Java y servicios SOA sobre Struts y EJB." },
+  { k: "Java 8", t: "Transición", d: "Contratos explícitos, pruebas y separación de responsabilidades sobre sistemas en producción." },
+  { k: "Java 21", t: "Microservicios", d: "Spring Boot sobre AWS y Google Cloud, con mensajería y despliegue en contenedores." },
+];
+const sectores = ["Banca", "Pagos", "E-commerce (Mercado Libre)", "Aerolíneas"];
+---
+
+<section class="tray field" data-zone="Zona B &middot; Trayectoria">
+  <div class="sheet">
+    <h2 class="display tray__h">Trayectoria</h2>
+    <p class="tray__lede">
+      Veinte años sobre la misma pregunta: cómo sostener un sistema que ya está en producción
+      mientras cambia por completo la plataforma debajo.
+    </p>
+
+    <ol class="axis" data-draw>
+      {eras.map((e, i) => (
+        <li class="axis__st">
+          <span class="axis__line" aria-hidden="true"></span>
+          <span class="axis__tick" aria-hidden="true"></span>
+          <span class="label axis__k">{e.k}</span>
+          <h3 class="axis__t">{e.t}</h3>
+          <p class="axis__d">{e.d}</p>
+          {i < eras.length - 1 && <span class="axis__arrow" aria-hidden="true"></span>}
+        </li>
+      ))}
+    </ol>
+
+    <div class="rule tray__rule" data-draw></div>
+
+    <div class="sect">
+      <h3 class="label sect__h">Sectores en los que ha construido</h3>
+      <ul class="sect__list">
+        {sectores.map((s, i) => (
+          <li>
+            <span class="balloon balloon--field">{i + 1}</span>
+            <span>{s}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tray {
+    padding-block: var(--s6);
+  }
+  .tray__h {
+    font-size: var(--t-head);
+  }
+  .tray__lede {
+    margin-top: var(--s3);
+    max-width: 52ch;
+    font-size: var(--t-read);
+    line-height: 1.55;
+    color: var(--field-ink-2);
+  }
+  .axis {
+    list-style: none;
+    margin: var(--s6) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s5);
+  }
+  .axis__st {
+    position: relative;
+    padding-top: var(--s4);
+  }
+  .axis__line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: calc(var(--s5) * -1);
+    height: var(--hair);
+    background: var(--field-line);
+  }
+  .axis__st:last-child .axis__line {
+    right: 0;
+  }
+  .axis__tick {
+    position: absolute;
+    top: -0.3rem;
+    left: 0;
+    width: var(--hair);
+    height: 0.9rem;
+    background: var(--field-ink);
+  }
+  .axis__arrow {
+    position: absolute;
+    top: -0.21rem;
+    right: calc(var(--s5) * -1);
+    width: 0;
+    height: 0;
+    border-block: 0.21rem solid transparent;
+    border-left: 0.5rem solid var(--field-line);
+  }
+  .axis__k {
+    display: block;
+    color: var(--field-ink) !important;
+    font-size: var(--t-micro);
+  }
+  .axis__t {
+    margin-top: 0.4rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    font-stretch: 86%;
+    font-variation-settings: "wdth" 86;
+    text-transform: uppercase;
+  }
+  .axis__d {
+    margin-top: 0.5rem;
+    font-size: var(--t-base);
+    line-height: 1.5;
+    color: var(--field-ink-2);
+  }
+  .tray__rule {
+    margin-top: var(--s6);
+  }
+  .sect {
+    margin-top: var(--s4);
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--s4);
+    align-items: start;
+  }
+  .sect__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+  }
+  .sect__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--t-base);
+  }
+  .balloon--field {
+    background: transparent;
+    border-color: var(--field-ink);
+    color: var(--field-ink);
+  }
+  @media (max-width: 62rem) {
+    .axis {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+    }
+    .axis__line {
+      right: 0;
+    }
+    .axis__arrow {
+      display: none;
+    }
+    .sect {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s2);
+    }
+  }
+</style>

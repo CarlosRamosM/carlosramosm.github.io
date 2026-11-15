@@ -1,41 +1,144 @@
 ---
-import { socials } from "../../features/contact/links";
+import { email, socials } from "../../features/contact/links";
+import { sheetMeta } from "../sheet-meta";
+
+interface Props {
+  sheet?: string;
+}
+const { sheet = "01/04" } = Astro.props;
+const year = new Date().getFullYear();
+const { rev, revisions } = await sheetMeta();
 ---
 
-<footer>
-  <div class="wrap">
-    <span>© {new Date().getFullYear()} Carlos Ramos M.</span>
-    <span>
-      {
-        socials.map((s) => (
-          <a href={s.href} target="_blank" rel="noopener noreferrer">
-            {s.label}
-          </a>
-        ))
-      }
-    </span>
+<footer data-draw-group>
+  <div class="sheet foot">
+    <div class="foot__rev">
+      <table class="ruled">
+        <caption class="label">Tabla de revisiones</caption>
+        <thead>
+          <tr><th scope="col">Rev</th><th scope="col">Fecha</th><th scope="col">Descripción</th></tr>
+        </thead>
+        <tbody>
+          {revisions.map((r) => (
+            <tr>
+              <td class="fig">{r.n}</td>
+              <td class="fig">{r.date}</td>
+              <td>{r.href ? <a href={r.href}>{r.desc}</a> : r.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="label foot__copy">&copy; {year} Carlos Ramos Montoya</p>
+    </div>
+
+    <!-- Cajetín -->
+    <div class="tb" data-draw>
+      <div class="tb__cell tb__cell--big">
+        <span class="label">Dibujado por</span>
+        <strong class="tb__name">Carlos Ramos Montoya</strong>
+        <a class="tb__mail" href={`mailto:${email}`}>{email}</a>
+      </div>
+      <div class="tb__cell"><span class="label">Hoja</span><strong class="fig">{sheet}</strong></div>
+      <div class="tb__cell"><span class="label">Escala</span><strong class="fig">1:1</strong></div>
+      <div class="tb__cell"><span class="label">Rev</span><strong class="fig">{rev}</strong></div>
+      <div class="tb__cell"><span class="label">Fecha</span><strong class="fig">{year}</strong></div>
+      <div class="tb__cell tb__cell--wide">
+        <span class="label">Referencias</span>
+        <span class="tb__refs">
+          {socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+          ))}
+        </span>
+      </div>
+    </div>
   </div>
 </footer>
 
 <style>
   footer {
-    border-top: 1px solid var(--border-color);
-    padding-block: 1.5rem;
-    font-size: 0.875rem;
-    color: var(--text-muted);
+    border-top: 2px solid var(--ink);
+    margin-top: var(--s6);
+    padding-block: var(--s4) var(--s5);
   }
-  .wrap {
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);
+    gap: var(--s5);
+    align-items: start;
+  }
+  .foot caption {
+    text-align: left;
+    padding-bottom: 0.45rem;
+  }
+  .foot__copy {
+    margin-top: var(--s3);
+  }
+  .tb {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 0.8fr 0.6fr;
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+  }
+  .tb__cell {
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 0.55rem 0.75rem;
+    min-height: 3.5rem;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 0.2rem;
+    justify-content: center;
+  }
+  .tb__cell strong {
+    font-size: var(--t-read);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .tb__cell--big {
+    grid-row: span 2;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+  .tb__name {
+    font-family: var(--font-display);
+    font-size: var(--t-lead) !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-stretch: 80%;
+    font-variation-settings: "wdth" 80;
+    line-height: 1.1;
+  }
+  .tb__mail {
+    font-size: var(--t-small);
+    color: var(--ink-2);
+    text-decoration-color: var(--line);
+    word-break: break-all;
+  }
+  .tb__cell--wide {
+    grid-column: span 2;
+  }
+  .tb__refs {
+    display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem 1rem;
+    font-size: var(--t-small);
   }
-  a {
-    color: var(--text-muted);
-    text-decoration: none;
-    margin-left: 1rem;
+  @media (max-width: 62rem) {
+    .foot {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
+    }
   }
-  a:hover {
-    color: var(--accent-color);
+  @media (max-width: 34rem) {
+    .tb {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tb__cell--big {
+      grid-column: span 2;
+      grid-row: auto;
+    }
+    .tb__cell--wide {
+      grid-column: span 2;
+    }
   }
 </style>

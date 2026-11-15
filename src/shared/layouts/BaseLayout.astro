@@ -1,43 +1,149 @@
 ---
-import "@fontsource-variable/jetbrains-mono";
-import "@fontsource-variable/fira-code";
+import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "../../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { sheetMeta } from "../sheet-meta";
 
 interface Props {
   title?: string;
   description?: string;
+  /** Número de hoja del plano, p. ej. "01/04". */
+  sheet?: string;
 }
 const {
-  title = "Carlos Ramos M. | Senior Backend Engineer",
-  description = "Senior Backend Engineer especializado en Java, Spring Boot y Arquitectura de Software Escalable.",
+  title = "Carlos Ramos Montoya | Senior Backend Engineer",
+  description =
+    "Senior Backend Engineer. Veinte años en Java, Spring Boot y arquitectura de software escalable: contratos antes que código, ADRs antes que discusiones, revisión antes que despliegue.",
+  sheet = "01/04",
 } = Astro.props;
+
+// La revisión la fija sheetMeta, nunca la página: una sola cifra para el
+// cajetín, el rail y la tabla de revisiones.
+const { rev } = await sheetMeta();
+
+const zonesX = ["1", "2", "3", "4", "5", "6"];
+const zonesY = ["A", "B", "C", "D"];
 ---
 
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <!-- Antes del primer paint para evitar parpadeo de tema -->
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <!-- Antes del primer paint, para que la hoja no parpadee. -->
     <script is:inline>
       try {
         const t =
           localStorage.getItem("theme") ||
-          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.dataset.theme = t;
       } catch {}
     </script>
   </head>
   <body>
+    <div class="sheet-frame" aria-hidden="true">
+      {zonesX.map((z, i) => (
+        <b class="zx" style={`left:${((i + 0.5) / zonesX.length) * 100}%`}>{z}</b>
+      ))}
+      {zonesX.map((z, i) => (
+        <b class="zx2" style={`left:${((i + 0.5) / zonesX.length) * 100}%`}>{z}</b>
+      ))}
+      {zonesY.map((z, i) => (
+        <b class="zy" style={`top:${((i + 0.5) / zonesY.length) * 100}%`}>{z}</b>
+      ))}
+      {zonesY.map((z, i) => (
+        <b class="zy2" style={`top:${((i + 0.5) / zonesY.length) * 100}%`}>{z}</b>
+      ))}
+    </div>
+
     <Header />
-    <main><slot /></main>
-    <Footer />
+    <main id="contenido"><slot /></main>
+    <Footer sheet={sheet} />
+
+    <!-- Rail del cajetín: siempre visible, se revisa mientras lees. -->
+    <div class="rail">
+      <div class="rail__in sheet">
+        <span class="label">C. Ramos Montoya</span>
+        <span class="rail__sep" aria-hidden="true"></span>
+        <span class="label">Hoja {sheet}</span>
+        <span class="rail__sep" aria-hidden="true"></span>
+        <span class="label">Esc 1:1</span>
+        <span class="rail__spacer"></span>
+        <span class="label rail__zone" data-rail-zone>Zona A</span>
+        <span class="rail__sep" aria-hidden="true"></span>
+        <span class="label label--rev">Rev <span class="fig" data-rail-rev>{rev}</span></span>
+      </div>
+    </div>
+
+    <script>
+      import "../scripts/sheet";
+    </script>
+
+    <style>
+      .rail {
+        position: fixed;
+        left: var(--frame-inset);
+        right: var(--frame-inset);
+        bottom: var(--frame-inset);
+        height: var(--rail-h);
+        background: var(--rail-bg);
+        z-index: 41;
+      }
+      .rail__in {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .rail .label {
+        color: var(--rail-ink);
+        opacity: 0.82;
+        white-space: nowrap;
+      }
+      .rail .label--rev {
+        color: var(--rail-ink);
+        opacity: 1;
+      }
+      .rail__sep {
+        width: var(--hair);
+        height: 0.9rem;
+        background: var(--rail-ink);
+        opacity: 0.3;
+        flex: none;
+      }
+      .rail__spacer {
+        flex: 1;
+      }
+      .rail__zone {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 48rem) {
+        .rail__in {
+          gap: 0.5rem;
+        }
+        .rail .label {
+          font-size: var(--t-micro);
+          letter-spacing: 0.14em;
+        }
+      }
+      @media (max-width: 34rem) {
+        .rail__in > .label:nth-of-type(3) {
+          display: none;
+        }
+        .rail__in > .rail__sep:nth-of-type(2) {
+          display: none;
+        }
+      }
+    </style>
   </body>
 </html>

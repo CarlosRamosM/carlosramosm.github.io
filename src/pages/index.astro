@@ -1,10 +1,33 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../shared/layouts/BaseLayout.astro";
 import Hero from "../features/hero/Hero.astro";
+import Trayectoria from "../features/trayectoria/Trayectoria.astro";
+import Despiece from "../features/stack/Despiece.astro";
+import Notas from "../features/practica/Notas.astro";
 import Contact from "../features/contact/Contact.astro";
+import { sheetMeta, dimDate } from "../shared/sheet-meta";
+
+// La acción principal de la portada es leer: la última nota viaja al primer viewport.
+const posts = (await getCollection("blog")).sort((a, b) => +b.data.date - +a.data.date);
+const { revOf } = await sheetMeta();
+const last = posts[0];
+const note = last
+  ? {
+      title: last.data.title,
+      lede: last.data.description,
+      topic: last.data.topic,
+      date: dimDate(last.data.date),
+      rev: revOf(last),
+      href: `/blog/${last.id}/`,
+    }
+  : null;
 ---
 
-<BaseLayout>
-  <Hero />
+<BaseLayout sheet="01/04">
+  <Hero note={note} />
+  <Trayectoria />
+  <Despiece />
+  <Notas />
   <Contact />
 </BaseLayout>

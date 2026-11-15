@@ -1,29 +1,110 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import SectionLayout from "../../shared/layouts/SectionLayout.astro";
+import Tree from "../../shared/components/Tree.astro";
 
 interface Props {
   project: CollectionEntry<"proyectos">;
 }
 const { project } = Astro.props;
 const { Content } = await render(project);
-const items = (await getCollection("proyectos")).map((p) => ({
-  title: p.data.title,
-  href: `/proyectos/${p.id}/`,
-  topic: p.data.topic,
-}));
+
+const all = await getCollection("proyectos");
+const others = all.filter((p) => p.id !== project.id);
+const items = others.map((p) => ({ title: p.data.title, href: `/proyectos/${p.id}/`, topic: p.data.topic }));
 ---
 
-<SectionLayout title={project.data.title} description={project.data.description} items={items} current={`/proyectos/${project.id}/`}>
-  <article class="prose reading">
-    <span class="badge">{project.data.topic}</span>
-    <h1>{project.data.title}</h1>
-    <p>{project.data.description}</p>
-    <Content />
-    <h2>Código</h2>
-    <p><a class="btn" href={project.data.repo} target="_blank" rel="noopener noreferrer">Ver en GitHub</a></p>
+<SectionLayout
+  title={project.data.title}
+  description={project.data.description}
+  sheet="02/04"
+  zone={`Proyecto · ${project.data.topic}`}
+>
+  <div slot="margin" class="meta">
+    <dl class="meta__dl">
+      <div><dt class="label">Tema</dt><dd>{project.data.topic}</dd></div>
+      {project.data.tags.length > 0 && (
+        <div><dt class="label">Etiquetas</dt><dd>{project.data.tags.join(", ")}</dd></div>
+      )}
+    </dl>
+    <a class="action action--ghost meta__repo" href={project.data.repo} target="_blank" rel="noopener noreferrer">
+      Ver el código
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor"
+        stroke-width="1.4" stroke-linecap="square" aria-hidden="true">
+        <path d="M3.5 9.5L9.5 3.5M4.5 3.5h5v5" />
+      </svg>
+    </a>
+    <a class="meta__back" href="/proyectos/">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor"
+        stroke-width="1.4" stroke-linecap="square" aria-hidden="true">
+        <path d="M11.5 6.5h-10M4 3L1 6.5 4 10" />
+      </svg>
+      <span class="label">Todos los proyectos</span>
+    </a>
+    {items.length > 0 && <Tree items={items} current={`/proyectos/${project.id}/`} />}
+  </div>
+
+  <article>
+    <header class="post__head">
+      <h1 class="display post__h">{project.data.title}</h1>
+      <p class="post__sub">{project.data.description}</p>
+      <div class="rule rule--ink post__rule"></div>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
   </article>
+
   <script>
+    import "../../shared/scripts/figures";
     import "../../shared/scripts/mermaid";
   </script>
 </SectionLayout>
+
+<style>
+  .meta__dl {
+    margin: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .meta__dl dd {
+    margin: 0;
+    font-size: var(--t-base);
+    line-height: 1.35;
+  }
+  .meta__repo {
+    margin-top: var(--s4);
+  }
+  .meta__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: var(--s3);
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .meta__back:hover {
+    color: var(--rev-ink);
+  }
+  .meta :global(.idx) {
+    margin-top: var(--s5);
+  }
+  .post__h {
+    font-size: var(--t-head);
+    max-width: 20ch;
+  }
+  .post__sub {
+    margin-top: var(--s3);
+    font-family: var(--font-prose);
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+  .post__rule {
+    margin-top: var(--s4);
+  }
+  article :global(.prose) {
+    margin-top: var(--s4);
+  }
+</style>

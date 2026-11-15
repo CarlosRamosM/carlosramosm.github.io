@@ -1,116 +1,819 @@
 @import "./theme.css";
 
-* {
+/* ===========================================================================
+   LA HOJA
+   =========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+html {
+  background: var(--paper);
 }
 body {
   margin: 0;
-  font-family: var(--font-body);
-  background-color: var(--bg-color);
-  color: var(--text-body);
-  line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: var(--rail-h);
 }
 main {
   flex: 1;
 }
-h1,
-h2,
-h3 {
-  color: var(--text-color);
-  line-height: 1.25;
+
+/* Marco de la hoja: fijo a la ventana, nunca interfiere con el puntero. */
+/* El margen de la hoja siempre es papel: nada se asoma por debajo del marco. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  border: var(--frame-inset) solid var(--paper);
+  pointer-events: none;
+  z-index: 39;
 }
-a {
-  color: var(--accent-color);
+.sheet-frame {
+  position: fixed;
+  inset: var(--frame-inset);
+  border: 2px solid var(--ink);
+  pointer-events: none;
+  z-index: 40;
 }
-.wrap {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+.sheet-frame::after {
+  content: "";
+  position: absolute;
+  inset: var(--zone-band);
+  border: var(--hair) solid var(--line);
 }
-.badge {
-  display: inline-block;
-  background: var(--accent-soft);
-  color: var(--accent-color);
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.8rem;
+/* Marcas de zona en el margen del marco. */
+.sheet-frame b {
+  position: absolute;
+  font-size: var(--t-micro);
   font-weight: 600;
-  border: 1px solid var(--accent-border);
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  line-height: 1;
+  font-stretch: 80%;
+  font-variation-settings: "wdth" 80;
 }
-.btn {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--accent-color);
-  border-radius: 0.5rem;
-  text-decoration: none;
-  font-weight: 600;
+.sheet-frame .zx {
+  top: 0.3rem;
+  transform: translateX(-50%);
 }
-.btn:hover {
-  background: var(--accent-soft);
+.sheet-frame .zx2 {
+  bottom: 0.3rem;
+  transform: translateX(-50%);
 }
-.card {
-  display: block;
-  padding: 1rem 1.25rem;
-  background: var(--surface-color);
-  border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
-  text-decoration: none;
-  color: var(--text-body);
+.sheet-frame .zy {
+  left: 0.35rem;
+  transform: translateY(-50%);
 }
-.card:hover {
-  border-color: var(--accent-color);
+.sheet-frame .zy2 {
+  right: 0.35rem;
+  transform: translateY(-50%);
 }
-.card h3 {
-  margin: 0 0 0.25rem;
-}
-.card p {
-  margin: 0;
-}
-.card-list {
-  display: grid;
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
+.sheet-frame i {
+  position: absolute;
+  background: var(--line);
 }
 
+/* Contenedor de contenido, por dentro de la banda de zona. */
+.sheet {
+  width: 100%;
+  max-width: var(--sheet-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+/* ===========================================================================
+   ROTULACION
+   =========================================================================== */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0;
+}
+.display {
+  font-weight: 700;
+  font-stretch: 70%;
+  font-variation-settings: "wdth" 70;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+}
+/* Rotulo micro: etiquetas de plano, cabeceras de tabla, celdas del cajetin. */
+.label {
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-stretch: 88%;
+  font-variation-settings: "wdth" 88;
+  line-height: 1.3;
+}
+.label--rev {
+  color: var(--rev-ink);
+}
+.fig {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0;
+}
+a {
+  color: var(--ink);
+  text-decoration-color: var(--cyan);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-color: var(--rev);
+}
+
+/* ===========================================================================
+   PRIMITIVAS DE DIBUJO
+   =========================================================================== */
+
+/* Rampa de plumas, tal como se dibuja hoy: marco 2px, raya de cota y de tabla
+   1px, construccion 1px en cyan y a trazos. La cuarta pluma (linea de objeto
+   a 1.5px) todavia no esta trazada. */
+
+/* Raya fina de delineacion. */
+.rule {
+  height: var(--hair);
+  background: var(--line);
+  border: 0;
+}
+.rule--soft {
+  background: var(--line-soft);
+}
+.rule--ink {
+  background: var(--ink);
+}
+
+/* Campo invertido: regiones enteras en azul diazo (o en papel sobre cianotipo). */
+.field {
+  background: var(--field);
+  color: var(--field-ink);
+}
+.field h1,
+.field h2,
+.field h3 {
+  color: var(--field-ink);
+}
+.field .label {
+  color: var(--field-ink-2);
+}
+.field .rule {
+  background: var(--field-line);
+}
+.field a {
+  color: var(--field-ink);
+  text-decoration-color: var(--field-line);
+}
+
+/* Globo de llamada numerado sobre linea de referencia. */
+.balloon {
+  width: 1.625rem;
+  height: 1.625rem;
+  border: var(--hair) solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--t-small);
+  font-weight: 600;
+  background: var(--paper);
+  color: var(--ink);
+  flex: none;
+}
+
+/* Linea de cota: extremos con flecha, ticks de extension, cifra sobre la linea. */
+.dim {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-2);
+}
+.dim__tick {
+  width: var(--hair);
+  height: 1.125rem;
+  background: var(--line);
+  flex: none;
+}
+.dim__arm {
+  flex: 1;
+  height: var(--hair);
+  background: var(--ink-2);
+  position: relative;
+}
+.dim__arm::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-block: 0.21rem solid transparent;
+}
+.dim__arm--l::before {
+  left: 0;
+  transform: translateY(-50%);
+  border-right: 0.5rem solid var(--ink-2);
+}
+.dim__arm--r::before {
+  right: 0;
+  transform: translateY(-50%);
+  border-left: 0.5rem solid var(--ink-2);
+}
+.dim__val {
+  font-size: var(--t-small);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-stretch: 85%;
+  font-variation-settings: "wdth" 85;
+}
+.dim__end {
+  font-size: var(--t-micro);
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  font-stretch: 85%;
+  font-variation-settings: "wdth" 85;
+}
+
+/* Sello: aprobaciones, anulaciones, estados. */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--rev);
+  color: var(--rev-ink);
+  padding: 0.4rem 0.8rem;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-stretch: 85%;
+  font-variation-settings: "wdth" 85;
+}
+
+/* Accion principal: nota de revision en rojo, llena. */
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: var(--rev);
+  color: var(--on-rev);
+  border: 2px solid var(--rev);
+  padding: 0.7rem 1.1rem;
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-stretch: 88%;
+  font-variation-settings: "wdth" 88;
+  transition: background 0.15s ease-out, color 0.15s ease-out;
+}
+.action:hover {
+  background: transparent;
+  color: var(--rev-ink);
+  text-decoration: none;
+}
+.action svg {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.action:hover svg {
+  transform: translateX(0.2rem);
+}
+.action--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.action--ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* El aro de foco sobre el rojo se dibuja en tinta, no en rojo sobre rojo. */
+.action:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Tabla rayada: especificaciones, despiece, revisiones. Nunca una tarjeta. */
+.ruled {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-base);
+}
+.ruled th {
+  text-align: left;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding: 0 0 0.45rem;
+  border-bottom: var(--hair) solid var(--line);
+  font-stretch: 88%;
+  font-variation-settings: "wdth" 88;
+  white-space: nowrap;
+}
+.ruled td {
+  padding: 0.7rem 0;
+  border-bottom: var(--hair) solid var(--line-soft);
+  vertical-align: baseline;
+}
+.ruled tr:last-child td {
+  border-bottom-color: var(--line);
+}
+.ruled .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Fila de indice: la fila ES el enlace. Al apuntarla se marca como una
+   entidad seleccionada en el plano: campo de construccion, regla en tinta y
+   tick de extension a la izquierda. Nunca una tarjeta que se levanta. */
+.row {
+  display: grid;
+  align-items: baseline;
+  gap: var(--s3);
+  padding: var(--s3) 0.75rem;
+  margin-inline: -0.75rem;
+  border-bottom: var(--hair) solid var(--line-soft);
+  text-decoration: none;
+  color: var(--ink);
+  position: relative;
+  transition: background-color 0.14s ease-out, border-color 0.14s ease-out;
+}
+.row:first-of-type {
+  border-top: var(--hair) solid var(--line);
+}
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: var(--hair);
+  background: var(--cyan);
+  transform: translateY(-50%);
+  transition: width 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.row:hover,
+.row:focus-visible {
+  background-color: var(--row-hover);
+  border-bottom-color: var(--ink);
+  text-decoration: none;
+}
+.row:hover::before,
+.row:focus-visible::before {
+  width: 0.5rem;
+}
+/* Cota de la entidad: aparece a la derecha, como en una seleccion de CAD. */
+.row::after {
+  content: attr(data-dim);
+  position: absolute;
+  right: 0.75rem;
+  top: var(--s3);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-stretch: 85%;
+  font-variation-settings: "wdth" 85;
+  color: var(--cyan);
+  opacity: 0;
+  transform: translateX(-0.35rem);
+  transition: opacity 0.16s ease-out, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.row:hover::after,
+.row:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* Cruz de construccion: ejes raya y punto sobre la entidad apuntada. */
+.row__cross {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+.row:hover .row__cross,
+.row:focus-visible .row__cross {
+  opacity: 1;
+}
+.row__cross::before,
+.row__cross::after {
+  content: "";
+  position: absolute;
+  background-repeat: repeat;
+}
+.row__cross::before {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--cyan) 0 9px,
+    transparent 9px 13px,
+    var(--cyan) 13px 16px,
+    transparent 16px 20px
+  );
+}
+.row__cross::after {
+  top: 0;
+  bottom: 0;
+  left: 2.25rem;
+  width: 1px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--cyan) 0 9px,
+    transparent 9px 13px,
+    var(--cyan) 13px 16px,
+    transparent 16px 20px
+  );
+}
+
+/* ===========================================================================
+   SUPERFICIES DEL NAVEGADOR
+   =========================================================================== */
+::selection {
+  background: var(--cyan);
+  color: var(--paper);
+}
+:focus-visible {
+  outline: 2px solid var(--rev);
+  outline-offset: 3px;
+}
+* {
+  caret-color: var(--rev);
+}
+html {
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-left: var(--hair) solid var(--line-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border: 3px solid var(--paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-2);
+}
+
+/* ===========================================================================
+   PROSA DE ARTICULO
+   =========================================================================== */
+.prose {
+  font-family: var(--font-prose);
+  font-size: var(--t-read);
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: none;
+}
+/* La medida de lectura la lleva el texto, no el contenedor: así una vista de
+   detalle puede ocupar toda la columna de la hoja y leerse de verdad.
+   ~72 caracteres reales en Inter a 17px. */
+.prose > * {
+  max-width: 60ch;
+}
+.prose > .detail {
+  max-width: 100%;
+}
+.prose > * + * {
+  margin-top: var(--s3);
+}
+.prose h2 {
+  font-size: var(--t-sub);
+  font-weight: 700;
+  font-stretch: 86%;
+  font-variation-settings: "wdth" 86;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-top: var(--s5);
+  padding-top: var(--s2);
+  border-top: var(--hair) solid var(--line);
+}
+.prose h3 {
+  font-size: var(--t-lead);
+  font-weight: 700;
+  font-stretch: 90%;
+  font-variation-settings: "wdth" 90;
+  margin-top: var(--s4);
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: var(--s2);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+}
+.prose li + li {
+  margin-top: var(--s0);
+}
+.prose strong {
+  font-weight: 700;
+}
+.prose hr {
+  border: 0;
+  height: var(--hair);
+  background: var(--line);
+  margin-block: var(--s5);
+}
+.prose blockquote {
+  margin: var(--s4) 0;
+  padding: var(--s2) 0 var(--s2) var(--s3);
+  border-left: 1px solid var(--rev);
+  color: var(--ink-2);
+  font-style: normal;
+}
+.prose a {
+  color: var(--ink);
+  text-decoration-color: var(--rev);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: var(--t-base);
+}
+.prose th {
+  text-align: left;
+  font-size: var(--t-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding: 0 var(--s2) 0.45rem 0;
+  border-bottom: var(--hair) solid var(--line);
+}
+.prose td {
+  padding: 0.6rem var(--s2) 0.6rem 0;
+  border-bottom: var(--hair) solid var(--line-soft);
+  vertical-align: top;
+}
+
+/* Codigo: campo invertido, como un detalle impreso en la hoja. */
 code,
 pre {
   font-family: var(--font-code);
-  font-variant-ligatures: contextual;
 }
-
-/* Markdown renderizado */
 .prose pre {
-  background: var(--surface-color);
-  border: 1px solid var(--border-color);
-  padding: 1rem;
-  border-radius: 0.5rem;
+  background: var(--field);
+  color: var(--field-ink);
+  border: var(--hair) solid var(--field-2);
+  padding: var(--s3);
   overflow-x: auto;
+  font-size: var(--t-small);
+  line-height: 1.6;
 }
 .prose :not(pre) > code {
-  background: var(--surface-color);
+  background: var(--paper-3);
   padding: 0.1rem 0.35rem;
-  border-radius: 0.25rem;
+  font-size: 0.875em;
 }
-.prose .mermaid {
-  display: flex;
-  justify-content: center;
-  margin: 1.5rem 0;
-  overflow-x: auto;
+.prose pre code {
+  background: none;
+  padding: 0;
 }
 
-/* Texto de lectura del blog; títulos y código conservan su fuente */
-.reading {
-  font-family: var(--font-prose);
-  font-size: 1.05rem;
-  line-height: 1.75;
+/* Diagrama = vista de detalle, con su propio rotulo. */
+.detail {
+  margin-block: var(--s5);
+  border: var(--hair) solid var(--line);
+  background: var(--paper-2);
 }
-.reading h1,
-.reading h2,
-.reading h3,
-.reading .badge {
-  font-family: var(--font-body);
+.detail__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 0.5rem var(--s2);
+  border-bottom: var(--hair) solid var(--line);
+}
+.detail .mermaid {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: var(--s4) var(--s2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --frame-inset: 0.4rem;
+    --zone-band: 0.55rem;
+    --rail-h: 1.95rem;
+  }
+  .sheet-frame b {
+    display: none;
+  }
+}
+
+/* ===========================================================================
+   TRAZADO
+   La hoja se dibuja de izquierda a derecha. Todo es visible sin JS: la clase
+   js-draw solo la pone el script, y el estado final es el estado por defecto.
+   =========================================================================== */
+.js-draw [data-draw] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js-draw .is-in [data-draw] {
+  clip-path: inset(0 0 0 0);
+}
+.js-draw [data-draw] .dim__arm::before {
+  opacity: 0;
+  transition: opacity 0.22s ease-out;
+}
+.js-draw .is-in [data-draw] .dim__arm::before {
+  opacity: 1;
+  transition-delay: 0.78s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-draw [data-draw] {
+    clip-path: none;
+  }
+  .js-draw [data-draw] .dim__arm::before {
+    opacity: 1;
+  }
+}
+
+/* Triángulo de revisión: marca, junto a la cota de la nota, en qué
+   revisión de la hoja entró. */
+.rev-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--rev-ink);
+}
+.rev-mark svg {
+  display: block;
+}
+.rev-mark__n {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-stretch: 85%;
+  font-variation-settings: "wdth" 85;
+}
+
+/* ===========================================================================
+   VISTAS DE DETALLE
+   Toda figura del artículo es un detalle de la hoja: rótulo arriba, pie
+   abajo, y ampliación a tamaño completo al pulsarla.
+   =========================================================================== */
+.detail--plate {
+  padding: 0;
+}
+.detail--plate .detail__head {
+  padding: 0.5rem var(--s2);
+}
+.detail__zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  font: inherit;
+  line-height: 0;
+}
+.detail__zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+.detail__zoom:hover img {
+  outline: var(--hair) solid var(--rev);
+  outline-offset: -1px;
+}
+.detail__cap {
+  margin: 0;
+  padding: 0.6rem var(--s2) 0.7rem;
+  border-top: var(--hair) solid var(--line);
+  font-family: var(--font-ui);
+  font-size: var(--t-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* La lámina ampliada. */
+.plate {
+  width: min(96vw, 1500px);
+  max-width: none;
+  max-height: 92vh;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+}
+.plate::backdrop {
+  background: rgb(10 14 12 / 0.82);
+}
+.plate__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 0.5rem 0.75rem;
+  background: var(--rail-bg);
+}
+.plate__bar .label {
+  color: var(--rail-ink);
+}
+.plate__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: var(--hair) solid var(--rail-ink);
+  color: var(--rail-ink);
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font: inherit;
+  line-height: 0;
+}
+.plate__close:hover {
+  background: var(--rev);
+  border-color: var(--rev);
+  color: var(--on-rev);
+}
+.plate__close:focus-visible {
+  outline-color: var(--rail-ink);
+}
+.plate__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+.plate__cap {
+  margin: 0;
+  padding: 0.7rem 0.75rem 0.9rem;
+  border-top: var(--hair) solid var(--line);
+  font-size: var(--t-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+@media (max-width: 48rem) {
+  .plate {
+    width: 100vw;
+    max-height: 100vh;
+    border-width: 0;
+  }
+}
+
+/* Las láminas de los artículos llevan su propio fondo blanco. De noche se
+   atemperan dentro del texto y recuperan toda su fidelidad al ampliarlas. */
+:root[data-theme="dark"] .detail__zoom img {
+  filter: brightness(0.82) contrast(1.02);
+  transition: filter 0.15s ease-out;
+}
+:root[data-theme="dark"] .detail__zoom:hover img,
+:root[data-theme="dark"] .detail__zoom:focus-visible img {
+  filter: none;
 }

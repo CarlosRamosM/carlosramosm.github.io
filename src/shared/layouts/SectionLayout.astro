@@ -1,41 +1,49 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import Tree, { type TreeItem } from "../components/Tree.astro";
 
 interface Props {
   title: string;
   description?: string;
-  items: TreeItem[];
-  current?: string;
+  sheet?: string;
+  /** Rotulo de zona para el rail del cajetín. */
+  zone?: string;
 }
-const { title, description, items, current } = Astro.props;
+const { title, description, sheet = "04/04", zone } = Astro.props;
 ---
 
-<BaseLayout title={`${title} | Carlos Ramos M.`} description={description}>
-  <div class="wrap layout">
-    <aside><Tree items={items} current={current} /></aside>
-    <div class="content"><slot /></div>
+<BaseLayout title={`${title} | Carlos Ramos M.`} description={description} sheet={sheet}>
+  <div class="sheet hoja" data-zone={zone ?? title}>
+    <aside class="hoja__margin"><slot name="margin" /></aside>
+    <div class="hoja__body"><slot /></div>
   </div>
 </BaseLayout>
 
 <style>
-  .layout {
+  .hoja {
     display: grid;
-    grid-template-columns: 16rem minmax(0, 1fr);
-    gap: 2.5rem;
-    padding-block: 2.5rem;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-block: var(--s5) var(--s6);
+    align-items: start;
   }
-  aside {
-    align-self: start;
+  .hoja__margin {
     position: sticky;
-    top: 5rem;
+    top: 5.5rem;
+    border-right: var(--hair) solid var(--line);
+    padding-right: var(--s3);
+    min-height: 1px;
   }
-  @media (max-width: 48rem) {
-    .layout {
-      grid-template-columns: 1fr;
+  @media (max-width: 62rem) {
+    .hoja {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
     }
-    aside {
+    .hoja__margin {
       position: static;
+      border-right: 0;
+      border-bottom: var(--hair) solid var(--line);
+      padding-right: 0;
+      padding-bottom: var(--s3);
     }
   }
 </style>

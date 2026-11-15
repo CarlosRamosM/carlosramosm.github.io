@@ -2,29 +2,112 @@
 import { email, socials } from "./links";
 ---
 
-<section id="contacto" class="wrap">
-  <h2>Contacto</h2>
-  <p>
-    Correo profesional: <a href={`mailto:${email}`}>{email}</a>
-  </p>
-  <p class="links">
-    {
-      socials.map((s) => (
-        <a class="btn" href={s.href} target="_blank" rel="noopener noreferrer">
-          {s.label}
-        </a>
-      ))
-    }
-  </p>
+<section id="contacto" class="cnt field" data-zone="Zona E &middot; Contacto">
+  <div class="sheet cnt__grid">
+    <div>
+      <h2 class="display cnt__h">Firma y contacto</h2>
+      <p class="cnt__lede">
+        Si estás evaluando un equipo, un sistema que hay que modernizar o una API que tiene que
+        durar, escríbeme y lo conversamos.
+      </p>
+    </div>
+
+    <div class="cnt__block">
+      <p class="label">Correo profesional</p>
+      <a class="cnt__mail" href={`mailto:${email}`}>{email}</a>
+
+      <div class="rule cnt__rule" data-draw></div>
+
+      <p class="label">Referencias</p>
+      <ul class="cnt__refs">
+        {socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label}
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor"
+                stroke-width="1.3" stroke-linecap="square" aria-hidden="true">
+                <path d="M3 8L8 3M4 3h4v4" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="cnt__sign">
+        <span class="cnt__signline" aria-hidden="true" data-draw></span>
+        <span class="label">Carlos Ramos Montoya &middot; Senior Backend Engineer</span>
+      </div>
+    </div>
+  </div>
 </section>
 
 <style>
-  section {
-    padding-block: 3rem;
+  .cnt {
+    padding-block: var(--s6);
   }
-  .links {
+  .cnt__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .cnt__h {
+    font-size: var(--t-head);
+    max-width: 9ch;
+  }
+  .cnt__lede {
+    margin-top: var(--s3);
+    font-size: var(--t-base);
+    line-height: 1.55;
+    color: var(--field-ink-2);
+    max-width: 40ch;
+  }
+  .cnt__mail {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-family: var(--font-display);
+    font-size: var(--t-title);
+    font-weight: 600;
+    font-stretch: 90%;
+    font-variation-settings: "wdth" 90;
+    color: var(--field-ink);
+    text-decoration-color: var(--field-line);
+    word-break: break-word;
+  }
+  .cnt__rule {
+    margin-block: var(--s4);
+  }
+  .cnt__refs {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--s4);
+  }
+  .cnt__refs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--t-base);
+  }
+  .cnt__sign {
+    margin-top: var(--s6);
+  }
+  .cnt__signline {
+    display: block;
+    height: var(--hair);
+    background: var(--field-ink);
+    max-width: 20rem;
+    margin-bottom: 0.45rem;
+  }
+  @media (max-width: 62rem) {
+    .cnt__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
+    }
+    .cnt__h {
+      max-width: none;
+    }
   }
 </style>

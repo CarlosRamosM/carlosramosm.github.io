@@ -1,0 +1,121 @@
+---
+const notas = [
+  {
+    t: "El contrato se escribe antes que el código",
+    d: "Las APIs se diseñan contract-first con OpenAPI. El contrato es lo primero que se revisa y lo último que se rompe.",
+  },
+  {
+    t: "Las decisiones se documentan",
+    d: "Cada decisión de arquitectura queda en un ADR, con su contexto, sus alternativas y sus consecuencias. Un equipo nuevo tiene que poder reconstruir el porqué.",
+  },
+  {
+    t: "Lo legado se moderniza por pasos verificables",
+    d: "De Struts y EJB a Spring Boot sin apagar el sistema: cada paso con pruebas que demuestren que lo anterior sigue en pie.",
+  },
+  {
+    t: "Nada se despliega sin revisión",
+    d: "Code review sostenido con equipos de 6 a 10 desarrolladores, como práctica del equipo y no como trámite de un repositorio.",
+  },
+];
+---
+
+<section class="gn" data-zone="Zona D &middot; Notas generales">
+  <div class="sheet gn__grid">
+    <div class="gn__side">
+      <h2 class="display gn__h">Notas generales</h2>
+      <p class="gn__lede">
+        Lo que un equipo se lleva después de trabajar conmigo, más allá del código que se
+        mergeó esa semana.
+      </p>
+    </div>
+    <ol class="gn__list" data-draw>
+      {notas.map((n, i) => (
+        <li class="gn__item">
+          <span class="gn__n fig" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h3 class="gn__t">{n.t}</h3>
+            <p class="gn__d">{n.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .gn {
+    padding-block: var(--s6);
+    border-top: var(--hair) solid var(--line);
+  }
+  .gn__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .gn__h {
+    font-size: var(--t-head);
+    max-width: 9ch;
+  }
+  .gn__lede {
+    margin-top: var(--s3);
+    font-size: var(--t-base);
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 34ch;
+  }
+  .gn__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .gn__item {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--s3);
+    padding-block: var(--s4);
+    border-top: var(--hair) solid var(--line-soft);
+  }
+  .gn__item:first-child {
+    border-top-color: var(--line);
+    padding-top: var(--s3);
+  }
+  .gn__item:last-child {
+    border-bottom: var(--hair) solid var(--line);
+  }
+  .gn__n {
+    font-size: var(--t-small);
+    color: var(--rev-ink);
+    letter-spacing: 0.12em;
+    padding-top: 0.2rem;
+  }
+  .gn__t {
+    font-size: var(--t-lead);
+    font-weight: 700;
+    font-stretch: 90%;
+    font-variation-settings: "wdth" 90;
+    line-height: 1.25;
+  }
+  .gn__d {
+    margin-top: 0.4rem;
+    font-size: var(--t-base);
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+  @media (max-width: 62rem) {
+    .gn__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+    }
+    .gn__h {
+      max-width: none;
+    }
+  }
+  @media (max-width: 34rem) {
+    .gn__item {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: var(--s2);
+    }
+  }
+</style>

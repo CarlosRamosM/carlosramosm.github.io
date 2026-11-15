@@ -1,29 +1,143 @@
 ---
 import { getCollection } from "astro:content";
-import SectionLayout from "../../shared/layouts/SectionLayout.astro";
+import BaseLayout from "../../shared/layouts/BaseLayout.astro";
+import { sheetMeta, dimDate } from "../../shared/sheet-meta";
 
 const posts = (await getCollection("blog")).sort((a, b) => +b.data.date - +a.data.date);
-const items = posts.map((p) => ({ title: p.data.title, href: `/blog/${p.id}/`, topic: p.data.topic }));
+const total = posts.length;
+const { revOf } = await sheetMeta();
+/** La cota de una nota es lo que cuesta leerla. */
+const minutes = (body: string | undefined) =>
+  Math.max(1, Math.round((body?.split(/\s+/).filter(Boolean).length ?? 0) / 220));
 ---
 
-<SectionLayout title="Blog" items={items} description="Ideas sobre desarrollo de software.">
-  <h1>Blog</h1>
-  <p>
-    Ideas sobre temas que considero importantes de compartir: IA en el desarrollo de software,
-    modas y prácticas de la industria, y lo que he aprendido construyendo sistemas.
-  </p>
-  <ul class="card-list">
-    {
-      posts.map((p) => (
-        <li>
-          <a class="card" href={`/blog/${p.id}/`}>
-            <span class="badge">{p.data.topic}</span>
-            <h3>{p.data.title}</h3>
-            <p>{p.data.description}</p>
-            <small>{p.data.date.toLocaleDateString("es-MX", { dateStyle: "long", timeZone: "UTC" })}</small>
+<BaseLayout
+  title="Blog | Carlos Ramos M."
+  description="Notas sobre ingeniería de software: métodos, arquitectura y lo aprendido construyendo sistemas en producción."
+  sheet="03/04"
+>
+  <section class="blog" data-zone="Hoja 03 &middot; Notas">
+    <div class="sheet">
+      <div class="blog__head">
+        <h1 class="display blog__h">Notas</h1>
+        <p class="label blog__n"><span class="fig">{total}</span> {total === 1 ? "entrada" : "entradas"}</p>
+      </div>
+      <p class="blog__lede">
+        Lo que vale la pena dejar por escrito: métodos que la industria redescubre cada década,
+        decisiones de arquitectura y lo que he aprendido sosteniendo sistemas en producción.
+      </p>
+
+      <div class="blog__table" data-draw>
+        <div class="blog__th">
+          <span class="label">Rev</span>
+          <span class="label">Fecha</span>
+          <span class="label">Tema</span>
+          <span class="label">Descripción</span>
+        </div>
+        {posts.map((p) => (
+          <a class="row blog__row" href={`/blog/${p.id}/`} data-dim={`${minutes(p.body)} min`}>
+            <span class="row__cross" aria-hidden="true"></span>
+            <span class="fig blog__rev">{revOf(p)}</span>
+            <span class="fig blog__date">{dimDate(p.data.date)}</span>
+            <span class="blog__topic label">{p.data.topic}</span>
+            <span class="blog__main">
+              <span class="blog__title">{p.data.title}</span>
+              <span class="blog__desc">{p.data.description}</span>
+            </span>
           </a>
-        </li>
-      ))
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog {
+    padding-block: var(--s5) var(--s6);
+  }
+  .blog__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+  .blog__h {
+    font-size: var(--t-page);
+  }
+  .blog__lede {
+    margin-top: var(--s3);
+    max-width: 58ch;
+    font-size: var(--t-read);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .blog__table {
+    margin-top: var(--s6);
+  }
+  .blog__th,
+  .blog__row {
+    grid-template-columns: 3.5rem 6rem minmax(0, 10rem) minmax(0, 1fr);
+    gap: var(--s3);
+  }
+  .blog__th {
+    display: grid;
+    padding-bottom: 0.45rem;
+  }
+  .blog__rev {
+    color: var(--rev-ink);
+    font-size: var(--t-base);
+  }
+  .blog__date {
+    font-size: var(--t-base);
+    color: var(--ink-2);
+  }
+  .blog__topic {
+    padding-top: 0.2rem;
+  }
+  .blog__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--t-lead);
+    font-weight: 700;
+    font-stretch: 90%;
+    font-variation-settings: "wdth" 90;
+    line-height: 1.2;
+  }
+  .blog__desc {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: var(--t-base);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 64ch;
+  }
+  .blog__row:hover .blog__title {
+    color: var(--rev-ink);
+  }
+  @media (max-width: 62rem) {
+    .blog__th {
+      display: none;
     }
-  </ul>
-</SectionLayout>
+    .blog__row {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      row-gap: 0.35rem;
+    }
+    .blog__rev {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .blog__date {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .blog__topic {
+      grid-column: 2;
+      grid-row: 2;
+      padding-top: 0;
+    }
+    .blog__main {
+      grid-column: 2;
+      grid-row: 3;
+    }
+  }
+</style>

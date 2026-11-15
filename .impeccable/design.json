@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-14T00:00:00.000Z",
+  "title": "Design System: carlosramosm.dev",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Drafting Stock",
+        "canonical": "#d6d8d1",
+        "note": "Cool dusty grey-green, deliberately not cream, ivory or parchment. On the cianotipo theme the ground becomes #0d1b26, a deep blue-slate held at night-reading luminance rather than a saturated blue.",
+        "tonalRamp": [
+          "oklch(22% 0.012 140)",
+          "oklch(34% 0.014 140)",
+          "oklch(46% 0.016 140)",
+          "oklch(58% 0.016 140)",
+          "oklch(70% 0.014 140)",
+          "oklch(80% 0.012 140)",
+          "oklch(87% 0.009 140)",
+          "oklch(95% 0.005 140)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Plumilla Ink",
+        "canonical": "#1b1f24",
+        "note": "Every frame, zone mark, leader line, title-block border and primary letterform. Also the status rail's ground.",
+        "tonalRamp": [
+          "oklch(15% 0.012 250)",
+          "oklch(24% 0.014 250)",
+          "oklch(35% 0.016 250)",
+          "oklch(46% 0.016 250)",
+          "oklch(58% 0.014 250)",
+          "oklch(70% 0.012 250)",
+          "oklch(83% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule Grey",
+        "canonical": "#8a938c",
+        "note": "Object-weight hairline: table heads, part frames, zone band, dimension ticks.",
+        "tonalRamp": [
+          "oklch(18% 0.008 150)",
+          "oklch(29% 0.010 150)",
+          "oklch(40% 0.012 150)",
+          "oklch(52% 0.014 150)",
+          "oklch(63% 0.014 150)",
+          "oklch(74% 0.012 150)",
+          "oklch(85% 0.008 150)",
+          "oklch(95% 0.004 150)"
+        ]
+      },
+      "field": {
+        "role": "secondary",
+        "displayName": "Diazo Blue",
+        "canonical": "#1c4c6b",
+        "note": "The inverted field. Owns whole regions with reversed linework, never used as an accent. On the cianotipo theme it darkens to #123b52 instead of inverting to paper: a near-white panel at region scale is the worst glare source in a dark interface.",
+        "tonalRamp": [
+          "oklch(16% 0.045 240)",
+          "oklch(26% 0.065 240)",
+          "oklch(36% 0.080 240)",
+          "oklch(46% 0.085 240)",
+          "oklch(57% 0.080 240)",
+          "oklch(69% 0.065 240)",
+          "oklch(82% 0.040 240)",
+          "oklch(94% 0.015 240)"
+        ]
+      },
+      "field-ink": {
+        "role": "secondary",
+        "displayName": "Reversed Lettering",
+        "canonical": "#eaf1f4",
+        "note": "Lettering on an inverted field; #a9c6d4 carries its micro-labels and #3d7a9c its hairlines.",
+        "tonalRamp": [
+          "oklch(20% 0.012 230)",
+          "oklch(32% 0.014 230)",
+          "oklch(44% 0.016 230)",
+          "oklch(56% 0.016 230)",
+          "oklch(68% 0.014 230)",
+          "oklch(79% 0.012 230)",
+          "oklch(88% 0.008 230)",
+          "oklch(96% 0.004 230)"
+        ]
+      },
+      "rev": {
+        "role": "tertiary",
+        "displayName": "Revision Red",
+        "canonical": "#ce3b22",
+        "note": "Reserved to four uses: the single primary action, revision marks, the stamp, revision figures. Also the focus ring and caret. Lightens to #f2674a on the cianotipo theme, where lettering on it flips to the ground colour for 4.68:1.",
+        "tonalRamp": [
+          "oklch(22% 0.080 32)",
+          "oklch(32% 0.115 32)",
+          "oklch(42% 0.150 32)",
+          "oklch(52% 0.175 32)",
+          "oklch(62% 0.165 32)",
+          "oklch(74% 0.125 32)",
+          "oklch(86% 0.070 32)",
+          "oklch(95% 0.025 32)"
+        ]
+      },
+      "cyan": {
+        "role": "tertiary",
+        "displayName": "Construction Cyan",
+        "canonical": "#3e7fa0",
+        "note": "Drawing aids only: dash-dot crosshairs, lettering guidelines, row hover field, hover dimension readout, link underlines, selection ground. Never content.",
+        "tonalRamp": [
+          "oklch(20% 0.030 232)",
+          "oklch(30% 0.050 232)",
+          "oklch(41% 0.065 232)",
+          "oklch(52% 0.075 232)",
+          "oklch(63% 0.070 232)",
+          "oklch(74% 0.055 232)",
+          "oklch(85% 0.035 232)",
+          "oklch(95% 0.012 232)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the cover sheet and each route's single page title, at wdth 70 uppercase. Cyan lettering guidelines are ruled through cap height and baseline on the name block only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Region titles inside a sheet."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Revision-note titles, index row titles, prose h2/h3."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hooks and region ledes on the sheet, in Archivo, capped at 38ch on the cover and 60ch elsewhere."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Article body only — the one place Inter Variable appears. Max 60ch, about 72 real characters."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The sheet's annotation voice: table heads, title-block cell names, nav links, figure captions, rail cells."
+      },
+      "dimension": {
+        "displayName": "Dimension Figure",
+        "purpose": "The figure written over a dimension line, at wdth 85; end figures run 0.6875rem / 0.12em."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Any number printed on a sheet. Tabular always; set globally on body and reasserted on .fig."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "JetBrains Mono, code only. Blocks sit on the inverted field; inline code on paper-3."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "plot-draw",
+        "value": "clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The plotter wipe: a marked element un-clips left-to-right from inset(0 100% 0 0) when its zone intersects, staggered 90ms per element."
+      },
+      {
+        "name": "arrowhead-land",
+        "value": "opacity 0.22s ease-out 0.78s",
+        "purpose": "Dimension arrowheads fade in after the arm has drawn, so they land last."
+      },
+      {
+        "name": "count-up",
+        "value": "900ms, 1 - (1 - t)^4",
+        "purpose": "Spec figures tick to value on a quartic ease-out when 60% visible."
+      },
+      {
+        "name": "ease-select",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Selection response — the row's cyan extension tick growing (0.16s) and its dimension readout sliding in."
+      },
+      {
+        "name": "ease-state",
+        "value": "0.14s-0.15s ease-out",
+        "purpose": "Flat colour state changes: action fill emptying, row construction field filling, rule darkening to ink."
+      },
+      {
+        "name": "ease-nudge",
+        "value": "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The action's arrow icon sliding 0.2rem on hover. The only transform in the system."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "34rem",
+        "purpose": "Title block goes two-up; drawn part single-column; stamp shrinks."
+      },
+      {
+        "name": "nav-stack",
+        "value": "40rem",
+        "purpose": "Header becomes two rows; the toggle drops its text label."
+      },
+      {
+        "name": "sheet-tight",
+        "value": "48rem",
+        "purpose": "Frame inset drops to 0.4rem, zone band to 0.55rem, rail to 1.95rem; zone marks are dropped."
+      },
+      {
+        "name": "one-column",
+        "value": "62rem",
+        "purpose": "Cover and interior grids collapse to one column; the cover inverts order so the lettering block leads the drawn part; the annotation margin's right rule becomes a bottom rule."
+      }
+    ],
+    "geometry": [
+      {
+        "name": "--frame-inset",
+        "value": "0.875rem",
+        "purpose": "Ink frame inset from the viewport; 0.4rem under 48rem."
+      },
+      {
+        "name": "--zone-band",
+        "value": "1.125rem",
+        "purpose": "Band between the ink frame and the inner grey frame, where zone marks are printed; 0.55rem under 48rem."
+      },
+      {
+        "name": "--rail-h",
+        "value": "2.25rem",
+        "purpose": "Fixed status rail height, reserved as body bottom padding."
+      },
+      {
+        "name": "--sheet-max",
+        "value": "84rem",
+        "purpose": "The one content container width."
+      },
+      {
+        "name": "--hair",
+        "value": "1px",
+        "purpose": "The hairline pen."
+      }
+    ],
+    "penRamp": [
+      {
+        "name": "frame",
+        "value": "2px solid var(--ink)",
+        "purpose": "Sheet frame, title-block grid, sheet-closing break."
+      },
+      {
+        "name": "object",
+        "value": "1px solid var(--line)",
+        "purpose": "Part frames, table heads, dimension ticks, zone band."
+      },
+      {
+        "name": "interior",
+        "value": "1px solid var(--line-soft)",
+        "purpose": "Repeated interior table rows and index-row separators."
+      },
+      {
+        "name": "construction",
+        "value": "1px dash-dot repeating-linear-gradient in var(--cyan)",
+        "purpose": "Crosshairs on a pointed-at index row and the lettering guidelines under the display name. The portrait ships as a plain framed photograph, by the owner's decision, so it carries no centre lines."
+      }
+    ],
+    "zIndex": [
+      {
+        "name": "header",
+        "value": 30
+      },
+      {
+        "name": "frame-margin",
+        "value": 39
+      },
+      {
+        "name": "sheet-frame",
+        "value": 40
+      },
+      {
+        "name": "status-rail",
+        "value": 41
+      },
+      {
+        "name": "skip-link",
+        "value": 60
+      }
+    ],
+    "themeRules": [
+      {
+        "name": "Night Field Rule",
+        "value": "dark: field darkens, never lightens",
+        "purpose": "In the cianotipo theme an inverted region goes darker than its ground, the rail carries its own bg/ink pair, lettering is tempered off pure white, and article plates are damped inline and full-fidelity when enlarged."
+      }
+    ],
+    "typeScale": {
+      "rule": "Ten steps, each with a job, no two within 2px. 11px floor: below that an uppercase tracked label stops being comfortable, and this sheet is made of labels.",
+      "steps": [
+        {
+          "token": "--t-micro",
+          "value": "0.6875rem",
+          "px": 11,
+          "job": "Plan annotation: table heads, title-block cells, rail, nav, figure captions."
+        },
+        {
+          "token": "--t-small",
+          "value": "0.8125rem",
+          "px": 13,
+          "job": "Metadata, dimension figures, code, captions."
+        },
+        {
+          "token": "--t-base",
+          "value": "0.9375rem",
+          "px": 15,
+          "job": "Interface text on the sheet; the body default."
+        },
+        {
+          "token": "--t-read",
+          "value": "1.0625rem",
+          "px": 17,
+          "job": "Sustained reading: article prose and the cover hook."
+        },
+        {
+          "token": "--t-lead",
+          "value": "1.25rem",
+          "px": 20,
+          "job": "Spec figures, row titles, note subheads."
+        },
+        {
+          "token": "--t-sub",
+          "value": "1.5625rem",
+          "px": 25,
+          "job": "Prose h2."
+        },
+        {
+          "token": "--t-title",
+          "value": "clamp(1.25rem, 2.1vw, 1.75rem)",
+          "job": "Note titles."
+        },
+        {
+          "token": "--t-head",
+          "value": "clamp(1.75rem, 3.4vw, 2.75rem)",
+          "job": "Region titles."
+        },
+        {
+          "token": "--t-page",
+          "value": "clamp(2.25rem, 5vw, 4rem)",
+          "job": "Sheet titles."
+        },
+        {
+          "token": "--t-name",
+          "value": "clamp(2.5rem, 5.7vw, 4.9rem)",
+          "job": "The name."
+        }
+      ],
+      "exception": "Inline code keeps 0.875em so it scales with whatever text it sits in."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "action-primary",
+      "description": "The one revision-red call on a surface. The border is always present, so emptying the fill on hover never moves the shape.",
+      "html": "<a class=\"ds-action\" href=\"#\">Leer la nota<svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M1.5 7.5h11M9 4l3.5 3.5L9 11\"/></svg></a>",
+      "css": ".ds-action { display: inline-flex; align-items: center; gap: 0.625rem; background: var(--rev, #ce3b22); color: var(--on-rev, #fff); border: 2px solid var(--rev, #ce3b22); padding: 0.7rem 1.1rem; font-family: \"Archivo Variable\", system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; font-stretch: 88%; font-variation-settings: \"wdth\" 88; transition: background 0.15s ease-out, color 0.15s ease-out; } .ds-action svg { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); } .ds-action:hover { background: transparent; color: var(--rev-ink, #a32b16); } .ds-action:hover svg { transform: translateX(0.2rem); } .ds-action:focus-visible { outline: 2px solid var(--ink, #1b1f24); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Action",
+      "kind": "button",
+      "refersTo": "action-ghost",
+      "description": "The only secondary action form: ink outline that inverts to an ink ground on hover.",
+      "html": "<a class=\"ds-action-ghost\" href=\"#\">Ver el despiece</a>",
+      "css": ".ds-action-ghost { display: inline-flex; align-items: center; gap: 0.625rem; background: transparent; color: var(--ink, #1b1f24); border: 2px solid var(--ink, #1b1f24); padding: 0.7rem 1.1rem; font-family: \"Archivo Variable\", system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; font-stretch: 88%; font-variation-settings: \"wdth\" 88; transition: background 0.15s ease-out, color 0.15s ease-out; } .ds-action-ghost:hover { background: var(--ink, #1b1f24); color: var(--paper, #d6d8d1); } .ds-action-ghost:focus-visible { outline: 2px solid var(--rev, #ce3b22); outline-offset: 3px; }"
+    },
+    {
+      "name": "Index Row",
+      "kind": "custom",
+      "refersTo": "index-row",
+      "description": "The signature component: the row is the link and the index is the surface. Pointing at it selects it the way a CAD entity is selected — construction field, ink rule, cyan extension tick, dash-dot crosshair, and the entity's dimension printed at the right.",
+      "html": "<a class=\"ds-row\" href=\"#\" data-dim=\"9 min\"><span class=\"ds-row__cross\" aria-hidden=\"true\"></span><span class=\"ds-row__fig\">03</span><span class=\"ds-row__fig\">07.11.2026</span><span class=\"ds-row__topic\">Ingeniería</span><span class=\"ds-row__main\"><span class=\"ds-row__title\">La moda de SDD</span><span class=\"ds-row__desc\">Qué queda cuando se le quita el ruido al desarrollo guiado por especificación.</span></span></a>",
+      "css": ".ds-row { display: grid; grid-template-columns: 2.25rem 6rem 8rem minmax(0, 1fr); align-items: baseline; gap: 1rem; padding: 1rem 0.75rem; margin-inline: -0.75rem; border-top: 1px solid var(--line, #8a938c); border-bottom: 1px solid var(--line-soft, #b3bab2); text-decoration: none; color: var(--ink, #1b1f24); font-family: \"Archivo Variable\", system-ui, sans-serif; position: relative; transition: background-color 0.14s ease-out, border-color 0.14s ease-out; } .ds-row::before { content: \"\"; position: absolute; left: 0; top: 50%; width: 0; height: 1px; background: var(--cyan, #3e7fa0); transform: translateY(-50%); transition: width 0.16s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row::after { content: attr(data-dim); position: absolute; right: 0.75rem; top: 1rem; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-stretch: 85%; font-variation-settings: \"wdth\" 85; color: var(--cyan, #3e7fa0); opacity: 0; transform: translateX(-0.35rem); transition: opacity 0.16s ease-out, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; } .ds-row:hover, .ds-row:focus-visible { background-color: var(--row-hover, rgba(62,127,160,0.11)); border-bottom-color: var(--ink, #1b1f24); } .ds-row:hover::before, .ds-row:focus-visible::before { width: 0.5rem; } .ds-row:hover::after, .ds-row:focus-visible::after { opacity: 1; transform: translateX(0); } .ds-row__cross { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.16s ease-out; } .ds-row:hover .ds-row__cross, .ds-row:focus-visible .ds-row__cross { opacity: 1; } .ds-row__cross::before { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background-image: repeating-linear-gradient(to right, var(--cyan, #3e7fa0) 0 9px, transparent 9px 13px, var(--cyan, #3e7fa0) 13px 16px, transparent 16px 20px); } .ds-row__cross::after { content: \"\"; position: absolute; top: 0; bottom: 0; left: 2.25rem; width: 1px; background-image: repeating-linear-gradient(to bottom, var(--cyan, #3e7fa0) 0 9px, transparent 9px 13px, var(--cyan, #3e7fa0) 13px 16px, transparent 16px 20px); } .ds-row__fig { font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-row__topic { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2, #46544e); font-stretch: 88%; font-variation-settings: \"wdth\" 88; } .ds-row__main { display: block; } .ds-row__title { display: block; font-size: 1.25rem; font-weight: 700; font-stretch: 88%; font-variation-settings: \"wdth\" 88; line-height: 1.14; } .ds-row__desc { display: block; margin-top: 0.3rem; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2, #46544e); }"
+    },
+    {
+      "name": "Dimension Line",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "A real drafting dimension: end figures, extension ticks, arms with triangular arrowheads, the figure written over the line. Its value must match the figure the title block states.",
+      "html": "<div class=\"ds-dim\"><span class=\"ds-dim__end\">2006</span><span class=\"ds-dim__tick\" aria-hidden=\"true\"></span><span class=\"ds-dim__arm ds-dim__arm--l\" aria-hidden=\"true\"></span><span class=\"ds-dim__val\">20 años</span><span class=\"ds-dim__arm ds-dim__arm--r\" aria-hidden=\"true\"></span><span class=\"ds-dim__tick\" aria-hidden=\"true\"></span><span class=\"ds-dim__end\">2026</span></div>",
+      "css": ".ds-dim { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-2, #46544e); font-family: \"Archivo Variable\", system-ui, sans-serif; padding-top: 1rem; border-top: 1px solid var(--line-soft, #b3bab2); } .ds-dim__tick { width: 1px; height: 1.125rem; background: var(--line, #8a938c); flex: none; } .ds-dim__arm { flex: 1; height: 1px; background: var(--ink-2, #46544e); position: relative; } .ds-dim__arm::before { content: \"\"; position: absolute; top: 50%; width: 0; height: 0; border-block: 0.21rem solid transparent; } .ds-dim__arm--l::before { left: 0; transform: translateY(-50%); border-right: 0.5rem solid var(--ink-2, #46544e); } .ds-dim__arm--r::before { right: 0; transform: translateY(-50%); border-left: 0.5rem solid var(--ink-2, #46544e); } .ds-dim__val { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; font-stretch: 85%; font-variation-settings: \"wdth\" 85; } .ds-dim__end { font-size: 0.6875rem; letter-spacing: 0.12em; font-stretch: 85%; font-variation-settings: \"wdth\" 85; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Balloon Callout",
+      "kind": "chip",
+      "refersTo": "balloon",
+      "description": "A numbered balloon on a leader line with its terminating dot — the system's only circle, and the only chip-shaped thing in it. Replaces the stack-pill the category ships.",
+      "html": "<ul class=\"ds-calls\"><li class=\"ds-call\"><span class=\"ds-call__lead\" aria-hidden=\"true\"></span><span class=\"ds-balloon\" aria-hidden=\"true\">1</span><span class=\"ds-call__txt\">20 años en la industria</span></li></ul>",
+      "css": ".ds-calls { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.5rem; font-family: \"Archivo Variable\", system-ui, sans-serif; } .ds-call { display: flex; align-items: center; gap: 0.5rem; } .ds-call__lead { width: 2.25rem; height: 1px; background: var(--ink, #1b1f24); flex: none; position: relative; } .ds-call__lead::before { content: \"\"; position: absolute; left: -3px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink, #1b1f24); } .ds-balloon { width: 1.625rem; height: 1.625rem; border: 1px solid var(--ink, #1b1f24); border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 600; background: var(--paper, #d6d8d1); color: var(--ink, #1b1f24); flex: none; } .ds-call__txt { font-size: 0.8125rem; line-height: 1.35; color: var(--ink-2, #46544e); }"
+    },
+    {
+      "name": "Ruled Table",
+      "kind": "card",
+      "refersTo": null,
+      "description": "The system's replacement for the card: hairline-ruled rows with label-grade heads and tabular figures. Specs, part lists and the revision table are all this one component.",
+      "html": "<table class=\"ds-ruled\"><caption class=\"ds-ruled__cap\">Especificaciones</caption><tbody><tr><td>Años en la industria</td><td class=\"ds-ruled__num\">20</td></tr><tr><td>Java</td><td class=\"ds-ruled__num\">5 → 21</td></tr><tr><td>Dev. en code review</td><td class=\"ds-ruled__num\">6–10</td></tr></tbody></table>",
+      "css": ".ds-ruled { width: 100%; border-collapse: collapse; font-family: \"Archivo Variable\", system-ui, sans-serif; font-size: 0.875rem; color: var(--ink, #1b1f24); } .ds-ruled__cap { text-align: left; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line, #8a938c); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2, #46544e); font-stretch: 88%; font-variation-settings: \"wdth\" 88; } .ds-ruled td { padding: 0.7rem 0; border-bottom: 1px solid var(--line-soft, #b3bab2); vertical-align: baseline; } .ds-ruled tr:last-child td { border-bottom-color: var(--line, #8a938c); } .ds-ruled__num { text-align: right; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; font-feature-settings: \"tnum\"; white-space: nowrap; }"
+    },
+    {
+      "name": "Title Block (Cajetín)",
+      "kind": "custom",
+      "refersTo": "title-block-cell",
+      "description": "The 2px ink grid that signs the foot of every sheet. Each cell is a label over a value, and every figure in it comes from the one module that owns the sheet's figures.",
+      "html": "<div class=\"ds-tb\"><div class=\"ds-tb__cell ds-tb__cell--big\"><span class=\"ds-tb__l\">Dibujado por</span><strong class=\"ds-tb__name\">Carlos Ramos Montoya</strong></div><div class=\"ds-tb__cell\"><span class=\"ds-tb__l\">Hoja</span><strong class=\"ds-tb__v\">01/04</strong></div><div class=\"ds-tb__cell\"><span class=\"ds-tb__l\">Escala</span><strong class=\"ds-tb__v\">1:1</strong></div><div class=\"ds-tb__cell\"><span class=\"ds-tb__l\">Rev</span><strong class=\"ds-tb__v\">03</strong></div><div class=\"ds-tb__cell\"><span class=\"ds-tb__l\">Fecha</span><strong class=\"ds-tb__v\">2026</strong></div><div class=\"ds-tb__cell ds-tb__cell--wide\"><span class=\"ds-tb__l\">Referencias</span><span class=\"ds-tb__refs\"><a href=\"#\">GitHub</a><a href=\"#\">LinkedIn</a></span></div></div>",
+      "css": ".ds-tb { display: grid; grid-template-columns: 1.5fr 0.8fr 0.8fr 0.6fr; border-top: 2px solid var(--ink, #1b1f24); border-left: 2px solid var(--ink, #1b1f24); font-family: \"Archivo Variable\", system-ui, sans-serif; color: var(--ink, #1b1f24); } .ds-tb__cell { border-right: 2px solid var(--ink, #1b1f24); border-bottom: 2px solid var(--ink, #1b1f24); padding: 0.55rem 0.75rem; min-height: 3.5rem; display: flex; flex-direction: column; gap: 0.2rem; justify-content: center; } .ds-tb__cell--big { grid-row: span 2; gap: 0.3rem; } .ds-tb__cell--wide { grid-column: span 2; } .ds-tb__l { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2, #46544e); font-stretch: 88%; font-variation-settings: \"wdth\" 88; line-height: 1.3; } .ds-tb__v { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; } .ds-tb__name { font-size: 1.1875rem; font-weight: 700; text-transform: uppercase; font-stretch: 80%; font-variation-settings: \"wdth\" 80; line-height: 1.1; } .ds-tb__refs { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.8125rem; } .ds-tb__refs a { color: var(--ink, #1b1f24); text-decoration-color: var(--cyan, #3e7fa0); text-underline-offset: 0.22em; }"
+    },
+    {
+      "name": "Status Rail",
+      "kind": "nav",
+      "refersTo": "status-rail",
+      "description": "Fixed ink bar at the frame's bottom edge restating the title block's figures. Only the zone cell changes while scrolling; the revision figure does not move, because a rail disagreeing with the cajetín would be the sheet contradicting itself.",
+      "html": "<div class=\"ds-rail\"><span class=\"ds-rail__l\">C. Ramos Montoya</span><span class=\"ds-rail__sep\" aria-hidden=\"true\"></span><span class=\"ds-rail__l\">Hoja 01/04</span><span class=\"ds-rail__sep\" aria-hidden=\"true\"></span><span class=\"ds-rail__l\">Esc 1:1</span><span class=\"ds-rail__spacer\"></span><span class=\"ds-rail__l\">Zona A · Portada</span><span class=\"ds-rail__sep\" aria-hidden=\"true\"></span><span class=\"ds-rail__l ds-rail__l--rev\">Rev 03</span></div>",
+      "css": ".ds-rail { height: 2.25rem; background: var(--ink, #1b1f24); display: flex; align-items: center; gap: 0.75rem; padding-inline: 1.75rem; font-family: \"Archivo Variable\", system-ui, sans-serif; } .ds-rail__l { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; font-stretch: 88%; font-variation-settings: \"wdth\" 88; color: var(--paper, #d6d8d1); opacity: 0.82; white-space: nowrap; font-variant-numeric: tabular-nums; } .ds-rail__l--rev { opacity: 1; } .ds-rail__sep { width: 1px; height: 0.9rem; background: var(--paper, #d6d8d1); opacity: 0.3; flex: none; } .ds-rail__spacer { flex: 1; }"
+    },
+    {
+      "name": "Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Sheet status, stamped rather than explained. The double-ruled frame with lateral stops is drawn in SVG so its strokes hold under non-uniform scaling; rotated -6.5° about its left edge.",
+      "html": "<span class=\"ds-stamp\"><svg class=\"ds-stamp__frame\" viewBox=\"0 0 300 76\" preserveAspectRatio=\"none\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"72\" vector-effect=\"non-scaling-stroke\" stroke-width=\"2.5\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"58\" vector-effect=\"non-scaling-stroke\" stroke-width=\"1\"/><path d=\"M24 9v58M276 9v58\" vector-effect=\"non-scaling-stroke\" stroke-width=\"1\"/></svg><span class=\"ds-stamp__txt\">Sin emitir</span></span>",
+      "css": ".ds-stamp { position: relative; display: inline-block; padding: 0.85rem 2.1rem; transform: rotate(-6.5deg); transform-origin: left center; color: var(--rev-ink, #a32b16); font-family: \"Archivo Variable\", system-ui, sans-serif; } .ds-stamp__frame { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--rev, #ce3b22); } .ds-stamp__txt { position: relative; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; font-stretch: 85%; font-variation-settings: \"wdth\" 85; white-space: nowrap; }"
+    },
+    {
+      "name": "Inverted Field Region",
+      "kind": "custom",
+      "refersTo": "inverted-field",
+      "description": "How a region stands apart: the whole area inverts to diazo blue with reversed lettering, reversed micro-labels and reversed hairlines. Never a tint, never a bordered box.",
+      "html": "<section class=\"ds-field\"><span class=\"ds-field__l\">Zona B · Trayectoria</span><h2 class=\"ds-field__h\">Trayectoria</h2><div class=\"ds-field__rule\"></div><p class=\"ds-field__p\">De aplicaciones de escritorio y SOA a microservicios en producción.</p></section>",
+      "css": ".ds-field { background: var(--field, #1c4c6b); color: var(--field-ink, #eaf1f4); padding: 2.25rem 1.75rem; font-family: \"Archivo Variable\", system-ui, sans-serif; } .ds-field__l { display: block; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--field-ink-2, #a9c6d4); font-stretch: 88%; font-variation-settings: \"wdth\" 88; } .ds-field__h { margin: 0.5rem 0 0; font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 700; font-stretch: 70%; font-variation-settings: \"wdth\" 70; text-transform: uppercase; letter-spacing: -0.012em; line-height: 1.08; color: var(--field-ink, #eaf1f4); } .ds-field__rule { height: 1px; background: var(--field-line, #3d7a9c); margin: 1rem 0; } .ds-field__p { margin: 0; font-size: 1.0625rem; line-height: 1.55; color: var(--field-ink-2, #a9c6d4); }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Icon-only 2rem square button carrying an authored sun or moon at 1.3 stroke, showing the mode it switches to. Lives outside <nav>, after a vertical hairline, so a control is never read as a destination. The one convention borrowed from outside the drawing world.",
+      "html": "<button class=\"ds-toggle\" type=\"button\" aria-label=\"Cambiar entre hoja clara y copia cianotipo\"><span class=\"ds-toggle__ico\" aria-hidden=\"true\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 17 17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"square\"><rect x=\"2.5\" y=\"2.5\" width=\"12\" height=\"12\"/><path d=\"M5 5h7M5 7.5h7M5 10h4\"/></svg></span><span class=\"ds-toggle__txt\">Hoja</span></button>",
+      "css": ".ds-toggle { display: inline-flex; align-items: center; gap: 0.4rem; background: none; border: 1px solid var(--line, #8a938c); color: var(--ink, #1b1f24); padding: 0.3rem 0.5rem; cursor: pointer; line-height: 0; font-family: \"Archivo Variable\", system-ui, sans-serif; } .ds-toggle:hover { border-color: var(--rev, #ce3b22); color: var(--rev-ink, #a32b16); } .ds-toggle:focus-visible { outline: 2px solid var(--rev, #ce3b22); outline-offset: 3px; } .ds-toggle__ico { display: block; } .ds-toggle__txt { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; font-stretch: 88%; font-variation-settings: \"wdth\" 88; line-height: 1.3; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Plano de taller — the shop drawing",
+    "overview": "The site is one drawing sheet, not a page of content. A fixed ink frame holds the window with zone letters A–D and numbers 1–6 ruled into its margins; the content lives inside that band; a title block (the cajetín) signs the foot of every sheet and a status rail restates its figures at the window edge. Nothing on any route is a card. Every region is an area of the same sheet, differentiated by rule weight, by an inverted diazo field, or by annotation hue — never by a new background and never by a lifted box.\n\nThe material is drafting stock: a cool dusty grey-green ground that is deliberately not cream, ivory or parchment, drawn on in plumilla ink. The dark theme is not a dimmed copy but the honest counterpart — a Prussian-blue cianotipo print in which the ground and the field swap roles and the linework reverses to white. Both themes are the same drawing; they are two prints of it.\n\nDensity is high and annotated rather than airy. The page reads like an engineering document that expects to be studied: tabular figures, hairline-ruled tables, numbered balloon callouts on leader lines, a real dimension line with arrowheads and extension ticks, revision marks around what changed. The interaction grammar is CAD selection, not web affordance: pointing at an entity raises its construction crosshair and prints its dimension. Confirmed rejections: rounded cards, shadows, gradients, glass, glyph/emoji icons, and monospace worn as a technical costume.",
+    "keyCharacteristics": [
+      "One continuous ruled sheet from frame to title block; no card boxes on any route.",
+      "Colour owns regions, not accents: whole bands invert to the diazo field.",
+      "Revision red is reserved — four uses, no fifth.",
+      "Every figure on a sheet is tabular, and no two figures may disagree.",
+      "Depth is zero; hierarchy is pen weight, width axis, and inversion.",
+      "Motion is plotter motion: lines draw along their length, arrowheads land last, figures tick up."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Red Rule",
+        "body": "Revision red appears in exactly four places: the single primary action on a surface, revision marks, the stamp, and revision figures. There is no fifth use. A second red action on one sheet is a defect.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inverted Field Rule",
+        "body": "A region that needs to stand apart inverts to the diazo field with reversed linework. It never gets a new background colour, a tint, or a border-boxed container.",
+        "section": "colors"
+      },
+      {
+        "name": "The Construction Hue Rule",
+        "body": "Cyan is never content. It draws guidelines, crosshairs, hover fields and readouts — the marks a draughtsman would erase. If cyan is carrying meaning a reader must read, the wrong hue was used.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Width Rule",
+        "body": "Every Archivo width is declared twice — font-stretch: N% and font-variation-settings: \"wdth\" N — so the lettering is identical whether or not the variable axis resolves. A width set only one way is incomplete. The shipped widths are 70 (display), 80 (zone marks, title-block name), 82 (brand), 85 (dimension figures, stamp, rev number, hover readout), 86/88/90 (prose headings and titles), 88 (labels, table heads, the action).",
+        "section": "typography"
+      },
+      {
+        "name": "The Three Faces Rule",
+        "body": "Archivo letters the drawing. Inter is for article prose and nothing else. JetBrains Mono is for code and nothing else — monospace is never used to make a label, figure or heading look technical.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figure Rule",
+        "body": "Every number on a sheet carries the figure treatment (font-variant-numeric: tabular-nums, set globally on body and reasserted on .fig). Figures in a column must align; a proportional digit on a drawing is a defect.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Sheet Rule",
+        "body": "There is one container width and one frame. A region does not get its own box, its own max-width or its own ground. If something needs to separate, it rules a line or inverts to the field.",
+        "section": "layout"
+      },
+      {
+        "name": "The Pen Ramp Rule",
+        "body": "Three weights, used for three jobs: 2px ink for the sheet frame, the title-block grid and a sheet-closing break; 1px line grey for object and table rules (line-soft for repeated interior rows); 1px dash-dot cyan for construction geometry. A fourth weight is not available.",
+        "section": "layout"
+      },
+      {
+        "name": "The No-Lift Rule",
+        "body": "A pointed-at element never rises, scales or shadows. It responds the way a selected CAD entity does: its construction crosshair appears, its bottom rule darkens to ink, a cyan extension tick grows from its left edge, and its dimension prints at the right. If a hover state needs depth to read, the rule weights are wrong.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do treat every new surface as a region of the same sheet: inside .sheet (max 84rem), inside the zone band, with the title block at its foot and the rail reporting its figures.",
+      "Do use the three-weight pen ramp for every edge — 2px ink for the sheet and the title block, 1px line/line-soft for object and table rules, 1px dash-dot cyan for construction.",
+      "Do invert a whole region to the diazo field with reversed linework when it must stand apart.",
+      "Do declare both font-stretch: N% and font-variation-settings: \"wdth\" N on every piece of Archivo lettering.",
+      "Do print every number as a tabular figure, and source it so the spec table, the dimension line, the rail and the title block cannot disagree — one module owns every figure on the sheet, including its DD.MM.AAAA date notation and the ··.··.AAAA convention for an unknown day.",
+      "Do answer a pointer with CAD selection: construction field, ink rule, cyan tick, printed dimension.",
+      "Do draw icons as inline SVG with fill: none and a 1.2–1.4px currentColor stroke on a square cap.",
+      "Do ship the finished state as the default state and gate all motion behind prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't add a card, a panel, a rounded container or any border radius on a container — the only circles in the system are the balloon callout and its leader dot.",
+      "Don't add a box-shadow, gradient, blur, glass or hover lift. There are none, and the No-Lift Rule is the replacement.",
+      "Don't spend revision red on anything beyond one primary action, revision marks, the stamp, and revision figures — and never ring a red action in red.",
+      "Don't give a region a new background to differentiate it; invert to the field or rule a line.",
+      "Don't let construction cyan carry content, or use cyan-soft for anything but lettering guidelines.",
+      "Don't set monospace on anything but code, or Inter on anything but article prose.",
+      "Don't use glyph characters, icon fonts or emoji as icons.",
+      "Don't introduce a spacing value outside s0–s7 or a fourth pen weight.",
+      "Don't animate anything by fading it in from nowhere; lines draw along their own length."
+    ]
+  }
+}

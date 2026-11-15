@@ -1,33 +1,111 @@
-/* Tokens de color. Oscuro = tema original del sitio en construcción. */
+/* ----------------------------------------------------------------------------
+   Tokens — "Plano de taller".
+   El sitio es una hoja de plano: papel de delineacion, tinta de plumilla,
+   campos invertidos en azul diazo, y rojo de revision reservado.
+   Tema claro = la hoja sobre el escritorio. Tema oscuro = la copia cianotipo.
+---------------------------------------------------------------------------- */
 :root {
-  --font-body: "JetBrains Mono Variable", ui-monospace, monospace;
-  --font-code: "Fira Code Variable", ui-monospace, monospace;
+  /* Lettering de delineacion para todo lo que el plano rotula. */
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-ui: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  /* Prosa de lectura larga: solo articulos. */
   --font-prose: "Inter Variable", system-ui, sans-serif;
+  /* Monoespaciada: solo codigo. */
+  --font-code: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* ---------------------------------------------------------------------
+     Escala tipográfica. Diez pasos, cada uno con un trabajo. Ningún par
+     queda a menos de 2px, para que la diferencia se vea y signifique algo.
+     El mínimo es 11px: por debajo, un rótulo en versalitas con tracking
+     deja de leerse cómodo, y en esta hoja los rótulos están por todas
+     partes (navegación, cabeceras de tabla, cajetín, rail).
+     --------------------------------------------------------------------- */
+  --t-micro: 0.6875rem;  /* 11px — rótulos de plano */
+  --t-small: 0.8125rem;  /* 13px — metadatos, cotas, código */
+  --t-base: 0.9375rem;   /* 15px — texto de interfaz */
+  --t-read: 1.0625rem;   /* 17px — lectura sostenida */
+  --t-lead: 1.25rem;     /* 20px — cifras y entradillas */
+  --t-sub: 1.5625rem;    /* 25px — subtítulos de prosa */
+  --t-title: clamp(1.25rem, 2.1vw, 1.75rem);   /* título de nota */
+  --t-head: clamp(1.75rem, 3.4vw, 2.75rem);    /* título de región */
+  --t-page: clamp(2.25rem, 5vw, 4rem);         /* título de hoja */
+  --t-name: clamp(2.5rem, 5.7vw, 4.9rem);      /* el nombre */
+
+  /* Ritmo unico de espaciado. */
+  --s0: 0.25rem;
+  --s1: 0.5rem;
+  --s2: 0.75rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2.25rem;
+  --s6: 3.5rem;
+  --s7: 5.5rem;
+
+  /* Geometria de la hoja. */
+  --frame-inset: 0.875rem;
+  --zone-band: 1.125rem;
+  --rail-h: 2.25rem;
+  --sheet-max: 84rem;
+  --hair: 1px;
 }
 
+/* --- Hoja: papel de delineacion gris verdoso, nunca crema --- */
 :root,
-:root[data-theme="dark"] {
-  --bg-color: #0f172a; /* Slate 900 */
-  --surface-color: #1e293b; /* Slate 800 */
-  --border-color: #334155; /* Slate 700 */
-  --text-color: #f8fafc; /* Slate 50 */
-  --text-body: #cbd5e1; /* Slate 300 */
-  --text-muted: #94a3b8; /* Slate 400 */
-  --accent-color: #38bdf8; /* Sky 400 */
-  --accent-soft: rgba(56, 189, 248, 0.1);
-  --accent-border: rgba(56, 189, 248, 0.2);
-  color-scheme: dark;
+:root[data-theme="light"] {
+  --paper: #d6d8d1;
+  --paper-2: #cdd0c8;
+  --paper-3: #c3c7be;
+  --ink: #1b1f24;
+  --ink-2: #46544e;
+  --line: #8a938c;
+  --line-soft: #b3bab2;
+  --field: #1c4c6b;
+  --field-2: #15394f;
+  --field-ink: #eaf1f4;
+  --field-ink-2: #a9c6d4;
+  --field-line: #3d7a9c;
+  --rev: #ce3b22;
+  --rev-ink: #a32b16;
+  /* Tinta sobre el rojo de revisión: blanco sobre #ce3b22 = 4.97:1. */
+  --on-rev: #ffffff;
+  --rev-soft: rgba(206, 59, 34, 0.1);
+  --cyan: #3e7fa0;
+  --cyan-soft: rgba(62, 127, 160, 0.38);
+  --row-hover: rgba(62, 127, 160, 0.11);
+  /* Franja del cajetín: tinta sobre papel. */
+  --rail-bg: #1b1f24;
+  --rail-ink: #d6d8d1;
+  color-scheme: light;
 }
 
-:root[data-theme="light"] {
-  --bg-color: #f8fafc;
-  --surface-color: #ffffff;
-  --border-color: #e2e8f0;
-  --text-color: #0f172a;
-  --text-body: #334155;
-  --text-muted: #64748b;
-  --accent-color: #0369a1; /* Sky 700: contraste AA sobre claro */
-  --accent-soft: rgba(3, 105, 161, 0.08);
-  --accent-border: rgba(3, 105, 161, 0.25);
-  color-scheme: light;
+/* --- Copia cianotipo ---
+   Pensado para leer de noche. El fondo baja a la luminancia de un azul pizarra
+   profundo; los campos invertidos se oscurecen en vez de aclararse, porque un
+   panel claro a pantalla completa deslumbra; y la franja inferior deja de ser
+   una banda brillante fija. La tinta se atempera para evitar el halo del
+   blanco puro sobre fondo muy oscuro. */
+:root[data-theme="dark"] {
+  --paper: #0d1b26;
+  --paper-2: #122533;
+  --paper-3: #18303f;
+  --ink: #dfe9ee;
+  --ink-2: #9fb6c2;
+  --line: #3f6a81;
+  --line-soft: #24455c;
+  /* El campo invertido se hunde: sigue siendo una región propia, sin brillo. */
+  --field: #123b52;
+  --field-2: #0e2a39;
+  --field-ink: #dfeaf0;
+  --field-ink-2: #9db9c7;
+  --field-line: #3f6e87;
+  --rev: #f2674a;
+  --rev-ink: #f2674a;
+  --on-rev: #0d1b26;
+  --rev-soft: rgba(242, 103, 74, 0.14);
+  --cyan: #6fb0ce;
+  --cyan-soft: rgba(111, 176, 206, 0.4);
+  --row-hover: rgba(111, 176, 206, 0.13);
+  --rail-bg: #152836;
+  --rail-ink: #c3d4dd;
+  color-scheme: dark;
 }
