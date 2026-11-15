@@ -365,7 +365,7 @@
       "kind": "button",
       "refersTo": "action-ghost",
       "description": "The only secondary action form: ink outline that inverts to an ink ground on hover.",
-      "html": "<a class=\"ds-action-ghost\" href=\"#\">Ver el despiece</a>",
+      "html": "<a class=\"ds-action-ghost\" href=\"#\">Ver el componentes</a>",
       "css": ".ds-action-ghost { display: inline-flex; align-items: center; gap: 0.625rem; background: transparent; color: var(--ink, #1b1f24); border: 2px solid var(--ink, #1b1f24); padding: 0.7rem 1.1rem; font-family: \"Archivo Variable\", system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; font-stretch: 88%; font-variation-settings: \"wdth\" 88; transition: background 0.15s ease-out, color 0.15s ease-out; } .ds-action-ghost:hover { background: var(--ink, #1b1f24); color: var(--paper, #d6d8d1); } .ds-action-ghost:focus-visible { outline: 2px solid var(--rev, #ce3b22); outline-offset: 3px; }"
     },
     {

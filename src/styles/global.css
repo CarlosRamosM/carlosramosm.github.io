@@ -316,7 +316,7 @@ a:hover {
   outline-color: var(--ink);
 }
 
-/* Tabla rayada: especificaciones, despiece, revisiones. Nunca una tarjeta. */
+/* Tabla rayada: especificaciones, componentes, revisiones. Nunca una tarjeta. */
 .ruled {
   width: 100%;
   border-collapse: collapse;
